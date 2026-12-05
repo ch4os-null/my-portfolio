@@ -1,0 +1,259 @@
+export const site = {
+  brand: "Ibrahim Atoyebi",
+  owner: "Ibrahim Atoyebi Khalilullah",
+  role: "Software Engineer, Full-Stack Developer & Security Researcher",
+  tagline: "Security-first web applications, FastAPI backends, and Next.js interfaces built for production.",
+  email: "ch4osnull@gmail.com",
+  whatsapp: "https://wa.me/2347073234234?text=Hi%20Ibrahim%2C%20I%27d%20like%20to%20connect%20about%20a%20role%20or%20project.",
+  github: "https://github.com/ch4os-null",
+  linkedin: "",
+  cv: "/Ibrahim_Atoyebi_CV.pdf",
+  location: "Nigeria · Remote worldwide",
+  availability: "Open to Software Engineer, Full-Stack & Security roles",
+} as const;
+
+export const heroSecurityProfile = {
+  label: "studenthive · request-lifecycle",
+  status: "Production Posture",
+  title: "Security & Architecture Visualizer",
+  subtitle: "Autonomous telemetry of StudentHive's live 4-stage request defense path.",
+  controls: [
+    {
+      code: "01",
+      title: "Next.js BFF",
+      layer: "Edge Proxy",
+      control: "Server-side request mediation",
+      detail: "Proxies client traffic through a Backend-for-Frontend boundary so internal API routes and secrets stay off the browser.",
+      posture: "No exposed backend credentials",
+    },
+    {
+      code: "02",
+      title: "httpOnly Cookie Auth",
+      layer: "Session Security",
+      control: "httpOnly + SameSite cookie isolation",
+      detail: "Locks session tokens inside httpOnly cookies instead of localStorage, neutralizing client-side XSS token exfiltration.",
+      posture: "XSS token theft mitigated",
+    },
+    {
+      code: "03",
+      title: "FastAPI Input Hardening",
+      layer: "API & AppSec",
+      control: "Strict Pydantic bounds & payload caps",
+      detail: "Enforces strict input-length limits, schema validation, and object-level permission checks on every FastAPI route.",
+      posture: "Hardened against malformed payloads",
+    },
+    {
+      code: "04",
+      title: "PostgreSQL",
+      layer: "Data Integrity",
+      control: "SQLAlchemy + Alembic on QServers VPS",
+      detail: "Executes parameterized queries and versioned migrations on a dedicated QServers Linux VPS with persistent storage.",
+      posture: "Zero cold starts · Relational integrity",
+    },
+  ],
+  metrics: [
+    { label: "Session model", value: "httpOnly BFF" },
+    { label: "API core", value: "FastAPI + PG" },
+    { label: "Hosting", value: "QServers VPS" },
+  ],
+} as const;
+
+export type Project = {
+  slug: string;
+  title: string;
+  category: string;
+  year: string;
+  role: string;
+  summary: string;
+  problem: string;
+  architecture: string;
+  flow: string[];
+  decisions: string[];
+  reliability: string[];
+  tech: string[];
+};
+
+export const projects: Project[] = [
+  {
+    slug: "studenthive",
+    title: "StudentHive Campus Marketplace",
+    category: "Multi-campus e-commerce & messaging",
+    year: "2026",
+    role: "Founder & Software Engineer",
+    summary: "A live multi-campus university marketplace launched at LAUTECH (Ogbomoso & Iseyin) with real-time chat, service offers, and onboarded local vendors.",
+    problem: "Campus buyers and student vendors needed a trusted, university-verified marketplace with real-time negotiation and reliable media uploads on mobile networks.",
+    architecture: "A Next.js and TypeScript frontend communicates with a FastAPI backend through a BFF layer using httpOnly cookies, backed by PostgreSQL with SQLAlchemy and Alembic migrations.",
+    flow: ["Next.js BFF", "FastAPI + Auth", "PostgreSQL", "Cloudinary + Chat"],
+    decisions: [
+      "Enforce BFF httpOnly cookie authentication to eliminate client-side token exposure",
+      "Restrict 'Make an offer' negotiation flows strictly to services inside active chat rooms",
+      "Require university email verification for campus trust and multi-campus scaling",
+      "Handle 4K mobile vendor uploads cleanly via Cloudinary optimization pipelines",
+    ],
+    reliability: [
+      "Hardened API endpoints with strict input-length and payload validation",
+      "Conducted hands-on web application penetration testing before launch",
+      "Onboarded 7-8 active Under G vendors and resolved real-world upload bottlenecks",
+      "Structured schema and routing for expansion to OAU, UI, FUTA, UNILAG, and UNILORIN",
+    ],
+    tech: ["Next.js", "TypeScript", "FastAPI", "Python", "PostgreSQL", "SQLAlchemy", "Alembic", "Tailwind CSS"],
+  },
+  {
+    slug: "programming-books",
+    title: "Beginner Programming Book Series",
+    category: "Technical writing & education",
+    year: "2026",
+    role: "Author & Software Engineer",
+    summary: "A structured series of beginner-friendly programming books covering modern web and backend fundamentals from scratch.",
+    problem: "New developers often struggle to bridge the gap between syntax tutorials and understanding how frontend and backend languages work together.",
+    architecture: "Step-by-step curriculum spanning HTML, CSS, JavaScript, Node.js, TypeScript, and Python with practical mental models and clean code examples.",
+    flow: ["HTML & CSS", "JavaScript & TS", "Node.js", "Python"],
+    decisions: [
+      "Focus on clear mental models before introducing framework abstractions",
+      "Cover both frontend and backend languages in one cohesive progression",
+      "Keep code examples concise, runnable, and free of unnecessary boilerplate",
+      "Write specifically for self-taught learners and computer science students",
+    ],
+    reliability: [
+      "Consistent terminology across all six language tracks",
+      "Tested examples aligned with modern TypeScript and Python conventions",
+      "Structured chapters designed for progressive, hands-on practice",
+      "Written from real full-stack engineering experience",
+    ],
+    tech: ["HTML", "CSS", "JavaScript", "TypeScript", "Node.js", "Python"],
+  },
+];
+
+export const engineeringStandards = [
+  {
+    number: "01",
+    title: "Security built into the architecture",
+    description: "Cyber Security studies at LAUTECH shape every system I build, from BFF httpOnly cookie auth to strict input-length hardening and penetration testing.",
+  },
+  {
+    number: "02",
+    title: "Schema-first FastAPI & PostgreSQL",
+    description: "Clean relational models with SQLAlchemy and Alembic migrations keep API contracts predictable as features and campuses scale.",
+  },
+  {
+    number: "03",
+    title: "Production-grade deployment",
+    description: "No free-tier shortcuts for live systems. Applications are built to run reliably on Linux VPS infrastructure with predictable performance.",
+  },
+  {
+    number: "04",
+    title: "Real-world user feedback loops",
+    description: "From onboarding local vendors in person to fixing 4K mobile upload bottlenecks, I ship software that holds up outside localhost.",
+  },
+];
+
+export const technicalStack = [
+  { label: "Backend & Data", items: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "WebSockets"] },
+  { label: "Frontend & UI", items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "HTML/CSS"] },
+  { label: "Security & Infrastructure", items: ["Web App Pentesting", "BFF httpOnly Auth", "Input Hardening", "Linux VPS (QServers)", "GitHub", "Termux", "ADB"] },
+];
+
+export type FocusArea = {
+  title: string;
+  description: string;
+  deliverables: string[];
+};
+
+export const focusAreas: FocusArea[] = [
+  {
+    title: "Full-Stack Web Applications",
+    description: "End-to-end platforms built with Next.js, TypeScript, FastAPI, and PostgreSQL, designed for real users and clean scaling.",
+    deliverables: ["Relational schema & Alembic migrations", "BFF httpOnly cookie authentication", "Responsive Next.js + Tailwind UI", "Production Linux VPS deployment"],
+  },
+  {
+    title: "Security Auditing & AppSec Hardening",
+    description: "Practical vulnerability assessments and code-level hardening for web applications, APIs, and authentication flows.",
+    deliverables: ["Auth & session boundary review", "Input validation & payload hardening", "OWASP vulnerability testing", "Actionable remediation patches"],
+  },
+  {
+    title: "Backend APIs & Real-Time Systems",
+    description: "Fast, well-structured Python and FastAPI services with real-time messaging, media pipelines, and clean API contracts.",
+    deliverables: ["FastAPI REST & WebSocket endpoints", "Role-based access control", "Media upload optimization", "Database indexing & query tuning"],
+  },
+];
+
+export const about = {
+  eyebrow: "About Ibrahim Atoyebi",
+  heading: "19-year-old Software Engineer, Full-Stack Developer, and Security Researcher.",
+  paragraphs: [
+    "I’m Ibrahim Atoyebi Khalilullah, a 19-year-old Software Engineer, Full-Stack Developer, Security Researcher, and Cyber Security undergraduate at Ladoke Akintola University of Technology (LAUTECH).",
+    "I specialize in Python, FastAPI, PostgreSQL, Next.js, and TypeScript, building live products like StudentHive while performing hands-on web application penetration testing, BFF httpOnly session hardening, and input-length validation.",
+    "Outside shipping production software on Linux VPS infrastructure, I’m the author of beginner programming books designed to give new developers clear foundations across HTML, CSS, JavaScript, Node.js, TypeScript, and Python.",
+  ],
+  credentials: [
+    "19 y/o · Cyber Security undergraduate at LAUTECH",
+    "Author of beginner programming books",
+  ],
+  summary: [
+    { label: "Backend", value: "FastAPI" },
+    { label: "Frontend", value: "Next.js" },
+    { label: "Study", value: "LAUTECH" },
+    { label: "Focus", value: "AppSec" },
+  ],
+} as const;
+
+export type SecurityNote = {
+  code: string;
+  tag: string;
+  title: string;
+  threat: string;
+  defense: string;
+};
+
+export const securityNotes: SecurityNote[] = [
+  {
+    code: "01",
+    tag: "Session Boundary",
+    title: "BFF httpOnly Cookie Auth vs. localStorage Tokens",
+    threat: "XSS token exfiltration and browser script session hijacking when JWTs sit in localStorage.",
+    defense: "Next.js BFF proxy issuing httpOnly, SameSite cookies to FastAPI so auth tokens stay inaccessible to client JS.",
+  },
+  {
+    code: "02",
+    tag: "API Validation",
+    title: "Strict Input-Length & Payload Hardening",
+    threat: "Oversized payload abuse, memory pressure, and malformed schema injection against unguarded endpoints.",
+    defense: "Server-side Pydantic length caps, strict field bounds, and FastAPI boundary validation before any database write.",
+  },
+  {
+    code: "03",
+    tag: "Offensive Audit",
+    title: "Pre-Launch Web App Penetration Testing",
+    threat: "Broken object-level authorization (IDOR), privilege escalation, and session edge cases in live workflows.",
+    defense: "Systematic OWASP Top 10 auditing and reproducible patch verification before QServers Linux VPS launch.",
+  },
+];
+
+export type ProcessStep = {
+  step: string;
+  title: string;
+  description: string;
+};
+
+export const process: ProcessStep[] = [
+  {
+    step: "01",
+    title: "Scope & threat model",
+    description: "Define core user flows, data boundaries, and security requirements before writing the first line of code.",
+  },
+  {
+    step: "02",
+    title: "Schema & API contracts",
+    description: "Design PostgreSQL tables, SQLAlchemy models, and FastAPI endpoints so the backend foundation stays clean.",
+  },
+  {
+    step: "03",
+    title: "Iterative full-stack builds",
+    description: "Ship working vertical slices across Next.js and FastAPI, testing against real mobile and network constraints.",
+  },
+  {
+    step: "04",
+    title: "Hardening & VPS launch",
+    description: "Run security checks, lock down input validation and auth cookies, and deploy cleanly to production infrastructure.",
+  },
+];

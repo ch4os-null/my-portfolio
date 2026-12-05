@@ -1,0 +1,373 @@
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowDownRight, ArrowRight, Database, Download, Globe, Lock, Mail, ShieldCheck } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { heroSecurityProfile, site } from "@/content/site";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useTextScramble } from "@/hooks/use-text-scramble";
+import MagneticWrap from "./MagneticWrap";
+import SpotlightCard from "./SpotlightCard";
+
+const phrases = ["security-first", "production ready", "hardened", "resilient"];
+const nodeIcons = [Globe, Lock, ShieldCheck, Database] as const;
+const STAGE_DURATION_MS = 5000;
+const NODE_X = [60, 180, 300, 420] as const;
+
+const RotatingPhrase = ({ reduced }: { reduced: boolean }) => {
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    if (reduced) return;
+    const timer = window.setInterval(() => setIndex((current) => (current + 1) % phrases.length), 3000);
+    return () => window.clearInterval(timer);
+  }, [reduced]);
+
+  return (
+    <span className="relative inline-block align-baseline text-emerald-400">
+      <span className="invisible" aria-hidden="true">
+        {phrases.reduce((longest, phrase) => (phrase.length > longest.length ? phrase : longest))}
+      </span>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={phrases[index]}
+          initial={reduced ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduced ? undefined : { opacity: 0, y: -8 }}
+          transition={{ duration: reduced ? 0 : 0.22, ease: "easeOut" }}
+          className="absolute inset-0 whitespace-nowrap"
+        >
+          {phrases[index]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+};
+
+const SecurityArchitectureVisualizer = ({ reduced }: { reduced: boolean }) => {
+  const controls = heroSecurityProfile.controls;
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    if (reduced) {
+      setActiveIndex(0);
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % controls.length);
+    }, STAGE_DURATION_MS);
+    return () => window.clearInterval(timer);
+  }, [controls.length, reduced]);
+
+  const activeNode = controls[activeIndex] ?? controls[0];
+  const ActiveIcon = nodeIcons[activeIndex] ?? ShieldCheck;
+  const prevX = activeIndex === 0 ? NODE_X[0] : NODE_X[activeIndex - 1];
+  const targetX = NODE_X[activeIndex] ?? NODE_X[0];
+
+  return (
+    <SpotlightCard className="w-full max-w-[560px] rounded-2xl border-emerald-500/25 bg-zinc-950/70 shadow-elevated backdrop-blur-md">
+      <div className="flex min-h-12 items-center justify-between gap-3 border-b border-white/10 px-5">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <ShieldCheck size={14} className="shrink-0 text-emerald-400" aria-hidden="true" />
+          <span className="truncate font-mono text-[10px] text-muted-foreground">{heroSecurityProfile.label}</span>
+        </div>
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-emerald-400">
+          <span className="status-pulse h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          {heroSecurityProfile.status}
+        </span>
+      </div>
+
+      <div className="border-b border-white/10 bg-zinc-900/40 px-5 py-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="font-display text-sm font-semibold text-foreground">{heroSecurityProfile.title}</div>
+          <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-emerald-400">
+            Stage {activeNode.code} / 0{controls.length}
+          </span>
+        </div>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">{heroSecurityProfile.subtitle}</p>
+      </div>
+
+      <div className="p-4 sm:p-5">
+        <div className="relative" aria-label="StudentHive autonomous request lifecycle stages">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 480 28"
+            preserveAspectRatio="none"
+            className="mb-3 hidden h-7 w-full sm:block"
+          >
+            <line x1={NODE_X[0]} y1="14" x2={NODE_X[3]} y2="14" stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" />
+            <line
+              x1={NODE_X[0]}
+              y1="14"
+              x2={NODE_X[3]}
+              y2="14"
+              stroke="rgba(16,185,129,0.32)"
+              strokeWidth="1.5"
+              strokeDasharray="4 6"
+            />
+            <line
+              x1={NODE_X[0]}
+              y1="14"
+              x2={targetX}
+              y2="14"
+              stroke="rgba(52,211,153,0.75)"
+              strokeWidth="2"
+            />
+            {!reduced && activeIndex > 0 && (
+              <motion.circle
+                key={`pulse-${activeIndex}`}
+                r="4"
+                cy="14"
+                fill="#34D399"
+                initial={{ cx: prevX, opacity: 0.4 }}
+                animate={{ cx: [prevX, targetX], opacity: [0.6, 1, 0.9] }}
+                transition={{ duration: 0.85, ease: "easeOut" }}
+              />
+            )}
+            {!reduced && activeIndex === 0 && (
+              <motion.circle
+                key="pulse-entry"
+                r="4"
+                cy="14"
+                fill="#34D399"
+                initial={{ cx: 20, opacity: 0.3 }}
+                animate={{ cx: [20, NODE_X[0]], opacity: [0.4, 1, 0.9] }}
+                transition={{ duration: 0.75, ease: "easeOut" }}
+              />
+            )}
+            {NODE_X.map((x, idx) => {
+              const isPassed = idx <= activeIndex;
+              const isCurrent = idx === activeIndex;
+              return (
+                <g key={x}>
+                  {isCurrent && !reduced && (
+                    <motion.circle
+                      cx={x}
+                      cy="14"
+                      r="9"
+                      fill="none"
+                      stroke="rgba(52, 211, 153, 0.45)"
+                      strokeWidth="1.5"
+                      initial={{ scale: 0.75, opacity: 0.9 }}
+                      animate={{ scale: [0.75, 1.25, 0.75], opacity: [0.9, 0.2, 0.9] }}
+                      transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                    />
+                  )}
+                  <circle
+                    cx={x}
+                    cy="14"
+                    r={isCurrent ? 4.5 : 3.2}
+                    fill={isCurrent ? "#10B981" : isPassed ? "#059669" : "#18181B"}
+                    stroke={isPassed ? "#34D399" : "rgba(16,185,129,0.4)"}
+                    strokeWidth="1.5"
+                  />
+                </g>
+              );
+            })}
+          </svg>
+
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            {controls.map((control, index) => {
+              const Icon = nodeIcons[index] ?? ShieldCheck;
+              const isActive = activeIndex === index;
+              return (
+                <div
+                  key={control.code}
+                  className={`relative flex flex-col items-start overflow-hidden rounded-xl border p-3 text-left transition-all duration-200 ${
+                    isActive
+                      ? "border-emerald-400/75 bg-emerald-500/12 shadow-[0_0_18px_-6px_rgba(16,185,129,0.45)]"
+                      : "border-white/10 bg-zinc-900/60 opacity-80"
+                  }`}
+                >
+                  <div className="flex w-full items-center justify-between gap-1.5">
+                    <span className={`font-mono text-[9px] ${isActive ? "text-emerald-400" : "text-muted-foreground"}`}>
+                      {control.code}
+                    </span>
+                    <Icon size={13} className={isActive ? "text-emerald-400" : "text-muted-foreground"} aria-hidden="true" />
+                  </div>
+                  <span className="mt-2 text-[11px] font-medium leading-4 text-foreground">{control.title}</span>
+                  <span className="mt-1 font-mono text-[9px] text-muted-foreground">{control.layer}</span>
+
+                  <div className="mt-3 h-[2px] w-full overflow-hidden rounded-full bg-white/10">
+                    {isActive && (
+                      <motion.div
+                        key={`progress-${activeIndex}`}
+                        className="h-full w-full origin-left bg-gradient-to-r from-emerald-500 to-emerald-300"
+                        initial={{ scaleX: reduced ? 1 : 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: reduced ? 0 : STAGE_DURATION_MS / 1000, ease: "linear" }}
+                      />
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="mt-4 rounded-xl border border-emerald-500/25 bg-zinc-900/60 p-4 backdrop-blur-sm">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={activeNode.code}
+              initial={reduced ? false : { opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduced ? undefined : { opacity: 0, y: -4 }}
+              transition={{ duration: reduced ? 0 : 0.18, ease: "easeOut" }}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <ActiveIcon size={14} className="text-emerald-400" aria-hidden="true" />
+                  <span className="font-display text-sm font-semibold text-foreground">{activeNode.title}</span>
+                </div>
+                <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-emerald-400">
+                  {activeNode.layer}
+                </span>
+              </div>
+              <div className="mt-2 font-mono text-[11px] text-emerald-400/95">{activeNode.control}</div>
+              <p className="mt-1.5 text-xs leading-5 text-muted-foreground">{activeNode.detail}</p>
+              <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 font-mono text-[10px] text-muted-foreground">
+                <span>Verified posture</span>
+                <span className="text-foreground">{activeNode.posture}</span>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-3 gap-2 border-t border-white/10 bg-zinc-900/50 p-3 sm:px-4">
+        {heroSecurityProfile.metrics.map((item) => (
+          <div key={item.label} className="min-w-0 rounded-xl border border-white/10 bg-zinc-950/60 px-3 py-2.5">
+            <div className="truncate font-mono text-[8px] uppercase tracking-wider text-muted-foreground sm:text-[9px]">
+              {item.label}
+            </div>
+            <div className="mt-1 truncate font-mono text-[10px] text-emerald-400 sm:text-[11px]">{item.value}</div>
+          </div>
+        ))}
+      </div>
+    </SpotlightCard>
+  );
+};
+
+const Hero = () => {
+  const reduced = useReducedMotion();
+  const statusText = `${site.availability} · ${site.location}`;
+  const { displayText: scrambledStatus, trigger: triggerStatusScramble } = useTextScramble(statusText, 300);
+
+  const entrance = reduced
+    ? {}
+    : {
+        initial: { opacity: 0, y: 14 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.45, ease: "easeOut" as const },
+      };
+
+  return (
+    <section id="home" className="section-anchor relative border-b border-white/10 bg-transparent">
+      <div className="container relative grid min-h-[calc(100svh-4rem)] items-center gap-12 py-16 lg:grid-cols-[1.03fr_0.97fr] lg:gap-12 lg:py-20">
+        <div className="min-w-0">
+          <motion.div
+            {...entrance}
+            onMouseEnter={triggerStatusScramble}
+            className="mb-8 inline-flex max-w-full cursor-default items-center gap-2.5 rounded-full border border-emerald-500/30 bg-zinc-950/70 px-3.5 py-2 backdrop-blur-md transition-colors hover:border-emerald-400/55"
+          >
+            <span className="status-pulse h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+            <span className="truncate font-mono text-[9px] uppercase tracking-wider text-muted-foreground sm:text-[10px]">
+              {scrambledStatus}
+            </span>
+          </motion.div>
+
+          <motion.h1
+            {...entrance}
+            transition={{ ...entrance.transition, delay: reduced ? 0 : 0.06 }}
+            className="max-w-[740px] font-display text-5xl font-semibold leading-[1.04] text-foreground sm:text-6xl lg:text-7xl"
+          >
+            Engineering
+            <br />
+            <RotatingPhrase reduced={reduced} />
+            <br />
+            web systems and APIs.
+          </motion.h1>
+
+          <motion.p
+            {...entrance}
+            transition={{ ...entrance.transition, delay: reduced ? 0 : 0.12 }}
+            className="mt-7 max-w-[620px] text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8"
+          >
+            I’m <span className="text-foreground">{site.owner}</span>, a{" "}
+            <span className="text-emerald-400">{site.role}</span>, and a Cyber Security undergraduate at LAUTECH. I build production FastAPI backends, Next.js interfaces, and hardened systems designed from the threat model onward.
+          </motion.p>
+
+          <motion.div
+            {...entrance}
+            transition={{ ...entrance.transition, delay: reduced ? 0 : 0.18 }}
+            className="mt-8 flex flex-wrap items-center gap-3"
+          >
+            <MagneticWrap>
+              <Button
+                asChild
+                size="lg"
+                variant="default"
+                className="rounded-lg bg-emerald-500 text-zinc-950 hover:bg-emerald-400"
+              >
+                <a href="#systems">
+                  Explore selected systems <ArrowRight size={16} />
+                </a>
+              </Button>
+            </MagneticWrap>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="rounded-lg border-emerald-500/30 bg-zinc-950/60 backdrop-blur-md hover:border-emerald-400/60 hover:bg-emerald-500/10"
+            >
+              <a href="#contact">
+                <Mail size={15} /> Get in touch
+              </a>
+            </Button>
+            <a
+              href={site.cv}
+              download
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2.5 text-sm text-muted-foreground transition-colors hover:text-emerald-400"
+            >
+              <Download size={15} /> Download CV
+            </a>
+          </motion.div>
+
+          <motion.div
+            {...entrance}
+            transition={{ ...entrance.transition, delay: reduced ? 0 : 0.24 }}
+            className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-3"
+          >
+            {[
+              { label: "Core stack", value: "Python · FastAPI · Next.js · TypeScript" },
+              { label: "Security posture", value: "BFF httpOnly · Input Hardening" },
+              { label: "Education", value: "B.Tech Cyber Security · LAUTECH" },
+            ].map((item) => (
+              <div
+                key={item.label}
+                className="rounded-xl border border-white/10 bg-zinc-950/70 p-4 backdrop-blur-md"
+              >
+                <div className="font-mono text-[9px] uppercase tracking-wider text-emerald-400/90">{item.label}</div>
+                <div className="mt-2 text-sm leading-5 text-foreground">{item.value}</div>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+
+        <motion.div
+          {...entrance}
+          transition={{ ...entrance.transition, delay: reduced ? 0 : 0.12 }}
+          className="relative min-w-0"
+        >
+          <SecurityArchitectureVisualizer reduced={reduced} />
+          <a
+            href="#systems"
+            className="mt-8 inline-flex items-center gap-2 rounded-lg text-xs text-muted-foreground transition-colors hover:text-emerald-400 lg:hidden"
+          >
+            Explore selected systems <ArrowDownRight size={14} />
+          </a>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+export default Hero;

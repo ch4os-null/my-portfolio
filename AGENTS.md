@@ -1,0 +1,1 @@
+- Keep editable portfolio content and case study specifications in `src/content/site.ts`, with presentation in focused components under `src/components/site`, so copy can be reviewed without entangling layout and data.
