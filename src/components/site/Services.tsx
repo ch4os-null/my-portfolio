@@ -54,11 +54,11 @@ const Services = () => {
         >
           <div>
             <ScrambleLabel text="FOCUS AREAS" className="mb-4 text-[10px] uppercase text-emerald-400" />
-            <h2 className="max-w-3xl font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
+            <h2 className="max-w-3xl cursor-default select-none font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
               Full-stack engineering and application security capabilities.
             </h2>
           </div>
-          <p className="max-w-lg text-sm leading-6 text-muted-foreground">
+          <p className="max-w-lg cursor-text select-text text-sm leading-6 text-muted-foreground">
             Three core engineering disciplines spanning production APIs, modern web interfaces, and defensive hardening.
           </p>
         </div>
@@ -101,7 +101,7 @@ const Services = () => {
               />
 
               <div className="relative z-10 grid gap-5 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-10">
-                <div className="flex items-start gap-4">
+                <div className="flex cursor-default select-none items-start gap-4">
                   <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 font-mono text-[10px] tracking-wider text-emerald-400">
                     0{index + 1}
                   </span>
@@ -110,8 +110,10 @@ const Services = () => {
                   </h3>
                 </div>
                 <div>
-                  <p className="max-w-2xl text-sm leading-6 text-muted-foreground">{area.description}</p>
-                  <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                  <p className="max-w-2xl cursor-text select-text text-sm leading-6 text-muted-foreground">
+                    {area.description}
+                  </p>
+                  <ul className="mt-4 grid cursor-text select-text gap-2.5 sm:grid-cols-2">
                     {area.deliverables.map((item) => (
                       <li
                         key={item}

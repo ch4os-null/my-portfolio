@@ -23,11 +23,11 @@ const Process = () => {
               text="EXECUTION PROCESS"
               className="mb-4 text-[10px] uppercase text-emerald-400"
             />
-            <h2 className="max-w-3xl font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
+            <h2 className="max-w-3xl cursor-default select-none font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
               Predictable engineering, clear checkpoints.
             </h2>
           </div>
-          <p className="max-w-lg text-sm leading-6 text-muted-foreground">
+          <p className="max-w-lg cursor-text select-text text-sm leading-6 text-muted-foreground">
             From threat modeling and relational schemas to iterative full-stack delivery and hardened VPS launch.
           </p>
         </div>
@@ -50,7 +50,7 @@ const Process = () => {
             {process.map((item, index) => (
               <article key={item.step} style={revealStyle(visible, reduced, index + 1)} className="flex min-w-0">
                 <SpotlightCard className="flex min-h-[235px] w-full flex-col rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1">
-                  <div className="mb-8 flex items-center justify-between gap-3">
+                  <div className="mb-8 flex cursor-default select-none items-center justify-between gap-3">
                     <motion.span
                       initial={reduced ? false : { borderColor: "rgba(255,255,255,0.12)", backgroundColor: "rgba(24,24,27,0.7)" }}
                       animate={
@@ -74,10 +74,12 @@ const Process = () => {
                       aria-hidden="true"
                     />
                   </div>
-                  <h3 className="font-display text-lg font-semibold text-foreground transition-colors group-hover:text-emerald-400">
+                  <h3 className="cursor-default select-none font-display text-lg font-semibold text-foreground transition-colors group-hover:text-emerald-400">
                     {item.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-6 text-muted-foreground">{item.description}</p>
+                  <p className="mt-3 cursor-text select-text text-sm leading-6 text-muted-foreground">
+                    {item.description}
+                  </p>
                 </SpotlightCard>
               </article>
             ))}

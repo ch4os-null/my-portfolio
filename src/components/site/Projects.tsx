@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, ExternalLink, GitBranch, Github, Layers, Lock } from "lucide-react";
-import { getPrivateRepoRequestHref, projects, site, type Project } from "@/content/site";
+import { projects, site, type Project } from "@/content/site";
 import { Button } from "@/components/ui/button";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { triggerContactPrefill } from "@/lib/contact-prefill";
 import MagneticWrap from "./MagneticWrap";
 import ProjectDialog from "./ProjectDialog";
 import ScrambleLabel from "./ScrambleLabel";
@@ -38,7 +39,7 @@ const ArchitectureSketch = ({
 
   return (
     <div className="blueprint-grid flex min-h-[210px] flex-col justify-between border-b border-white/10 p-5 sm:p-6">
-      <div className="flex items-center justify-between gap-3 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+      <div className="flex cursor-default select-none items-center justify-between gap-3 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
         <span className="inline-flex items-center gap-2 text-emerald-400">
           <GitBranch size={12} /> System 0{index + 1} · Architecture map
         </span>
@@ -51,7 +52,7 @@ const ArchitectureSketch = ({
         {flow.map((node, nodeIndex) => {
           const isPulsing = !reduced && pulseStep === nodeIndex;
           return (
-            <div key={node} className="relative min-w-0">
+            <div key={node} className="relative min-w-0 cursor-default select-none">
               <div
                 className={`flex min-h-[68px] flex-col justify-center rounded-xl border px-3 py-2 transition-all duration-300 ${
                   isPulsing
@@ -83,7 +84,7 @@ const ArchitectureSketch = ({
         })}
       </div>
 
-      <div className="flex items-center justify-between gap-3 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+      <div className="flex cursor-default select-none items-center justify-between gap-3 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
         <span>Production &amp; engineering build</span>
         <span className="text-emerald-400/80">Architecture &amp; defense flow</span>
       </div>
@@ -113,11 +114,11 @@ const Projects = () => {
         >
           <div>
             <ScrambleLabel text="SELECTED SYSTEMS" className="mb-4 text-[10px] uppercase text-emerald-400" />
-            <h2 className="max-w-3xl font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
+            <h2 className="max-w-3xl cursor-default select-none font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
               Featured systems and technical publications.
             </h2>
           </div>
-          <p className="max-w-lg text-sm leading-6 text-muted-foreground">
+          <p className="max-w-lg cursor-text select-text text-sm leading-6 text-muted-foreground">
             Two flagship works: a live multi-campus marketplace engineered for security and scale, and a six-language programming book series.
           </p>
         </motion.div>
@@ -126,6 +127,9 @@ const Projects = () => {
           {projects.map((project, index) => {
             const liveHref = project.liveUrl?.trim();
             const isPrivate = project.repoVisibility === "private";
+            const publicRepoHref = project.repoUrl?.trim() || site.github;
+            const shortName = project.slug === "studenthive" ? "StudentHive" : project.title;
+
             return (
               <motion.article
                 key={project.slug}
@@ -139,7 +143,7 @@ const Projects = () => {
                   <ArchitectureSketch flow={project.flow} index={index} reduced={reduced} />
 
                   <div className="flex flex-1 flex-col p-6 sm:p-7">
-                    <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+                    <div className="mb-3 flex cursor-default select-none flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
                       <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-emerald-400">
                         {project.category}
                       </span>
@@ -149,10 +153,14 @@ const Projects = () => {
                       <span>{project.role}</span>
                     </div>
 
-                    <h3 className="font-display text-2xl font-semibold tracking-tight">{project.title}</h3>
-                    <p className="mt-2.5 text-sm leading-6 text-muted-foreground">{project.summary}</p>
+                    <h3 className="cursor-default select-none font-display text-2xl font-semibold tracking-tight">
+                      {project.title}
+                    </h3>
+                    <p className="mt-2.5 cursor-text select-text text-sm leading-6 text-muted-foreground">
+                      {project.summary}
+                    </p>
 
-                    <ul className="mt-5 space-y-2 border-t border-white/10 pt-4">
+                    <ul className="mt-5 cursor-text select-text space-y-2 border-t border-white/10 pt-4">
                       {project.reliability.slice(0, 2).map((point) => (
                         <li key={point} className="flex items-start gap-2 text-xs leading-5 text-foreground/85">
                           <CheckCircle2 size={13} className="mt-1 shrink-0 text-emerald-400" aria-hidden="true" />
@@ -161,7 +169,7 @@ const Projects = () => {
                       ))}
                     </ul>
 
-                    <div className="mt-5 flex flex-wrap gap-2 border-t border-white/10 pt-4">
+                    <div className="mt-5 flex cursor-default select-none flex-wrap gap-2 border-t border-white/10 pt-4">
                       {project.tech.map((item) => (
                         <span
                           key={item}
@@ -209,20 +217,29 @@ const Projects = () => {
                       </Button>
 
                       {isPrivate ? (
-                        <Button asChild size="sm" variant="outline" className="rounded-lg border-white/15 bg-zinc-900/60">
-                          <a href={getPrivateRepoRequestHref(project)}>
-                            <Lock size={13} /> Request Repo Access
-                          </a>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          onClick={() =>
+                            triggerContactPrefill({
+                              topic: "Private Repo Access",
+                              message: `Hi Ibrahim, I'd like to request access to the private ${shortName} repository.`,
+                            })
+                          }
+                          className="rounded-lg border-white/15 bg-zinc-900/60 hover:border-emerald-500/40"
+                        >
+                          <Lock size={13} /> Request Repo Access
                         </Button>
                       ) : (
                         <Button asChild size="sm" variant="outline" className="rounded-lg border-white/15 bg-zinc-900/60">
                           <a
-                            href={project.repoUrl || site.github}
+                            href={publicRepoHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label={`Open ${site.owner} GitHub profile for ${project.title}`}
+                            aria-label={`View GitHub Repo for ${project.title}`}
                           >
-                            <Github size={13} /> GitHub profile
+                            <Github size={13} /> View GitHub Repo
                           </a>
                         </Button>
                       )}
@@ -235,18 +252,22 @@ const Projects = () => {
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center">
-          <p className="max-w-xl text-sm leading-6 text-muted-foreground">
+          <p className="max-w-xl cursor-text select-text text-sm leading-6 text-muted-foreground">
             Want to review a specific implementation or discuss a similar system?
           </p>
           <Button
-            asChild
+            type="button"
             variant="outline"
             size="sm"
+            onClick={() =>
+              triggerContactPrefill({
+                topic: "Architecture & Walkthrough",
+                message: "Hi Ibrahim, I'd like to request a walkthrough of your systems and engineering architecture.",
+              })
+            }
             className="rounded-lg border-emerald-500/30 bg-zinc-950/60 backdrop-blur-md hover:border-emerald-400/60"
           >
-            <a href="#contact">
-              Request a walkthrough <ArrowUpRight size={14} />
-            </a>
+            Request a walkthrough <ArrowUpRight size={14} />
           </Button>
         </div>
       </div>

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { heroSecurityProfile, site } from "@/content/site";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useTextScramble } from "@/hooks/use-text-scramble";
+import { triggerContactPrefill } from "@/lib/contact-prefill";
 import MagneticWrap from "./MagneticWrap";
 import SpotlightCard from "./SpotlightCard";
 
@@ -63,7 +64,7 @@ const SecurityArchitectureVisualizer = ({ reduced }: { reduced: boolean }) => {
   const targetX = NODE_X[activeIndex] ?? NODE_X[0];
 
   return (
-    <SpotlightCard className="w-full max-w-[560px] rounded-2xl border-emerald-500/25 bg-zinc-950/70 shadow-elevated backdrop-blur-md">
+    <SpotlightCard className="w-full max-w-[560px] cursor-default select-none rounded-2xl border-emerald-500/25 bg-zinc-950/70 shadow-elevated backdrop-blur-md">
       <div className="flex min-h-12 items-center justify-between gap-3 border-b border-white/10 px-5">
         <div className="flex min-w-0 items-center gap-2.5">
           <ShieldCheck size={14} className="shrink-0 text-emerald-400" aria-hidden="true" />
@@ -266,7 +267,7 @@ const Hero = () => {
           <motion.div
             {...entrance}
             onMouseEnter={triggerStatusScramble}
-            className="mb-8 inline-flex max-w-full cursor-default items-center gap-2.5 rounded-full border border-emerald-500/30 bg-zinc-950/70 px-3.5 py-2 backdrop-blur-md transition-colors hover:border-emerald-400/55"
+            className="mb-8 inline-flex max-w-full cursor-default select-none items-center gap-2.5 rounded-full border border-emerald-500/30 bg-zinc-950/70 px-3.5 py-2 backdrop-blur-md transition-colors hover:border-emerald-400/55"
           >
             <span className="status-pulse h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
             <span className="truncate font-mono text-[9px] uppercase tracking-wider text-muted-foreground sm:text-[10px]">
@@ -277,7 +278,7 @@ const Hero = () => {
           <motion.h1
             {...entrance}
             transition={{ ...entrance.transition, delay: reduced ? 0 : 0.06 }}
-            className="max-w-[740px] font-display text-5xl font-semibold leading-[1.04] text-foreground sm:text-6xl lg:text-7xl"
+            className="max-w-[740px] cursor-default select-none font-display text-5xl font-semibold leading-[1.04] text-foreground sm:text-6xl lg:text-7xl"
           >
             Engineering
             <br />
@@ -289,7 +290,7 @@ const Hero = () => {
           <motion.p
             {...entrance}
             transition={{ ...entrance.transition, delay: reduced ? 0 : 0.12 }}
-            className="mt-7 max-w-[620px] text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8"
+            className="mt-7 max-w-[620px] cursor-text select-text text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8"
           >
             I’m <span className="text-foreground">{site.owner}</span>, a{" "}
             <span className="text-emerald-400">{site.role}</span>, and a Cyber Security undergraduate at Ladoke Akintola University of Technology (LAUTECH). I build production FastAPI backends, Next.js interfaces, and hardened systems designed from the threat model onward.
@@ -313,14 +314,18 @@ const Hero = () => {
               </Button>
             </MagneticWrap>
             <Button
-              asChild
+              type="button"
               size="lg"
               variant="outline"
+              onClick={() =>
+                triggerContactPrefill({
+                  topic: "Engineering Role / Collaboration",
+                  message: "Hi Ibrahim, I'd like to get in touch regarding a software engineering role or collaboration.",
+                })
+              }
               className="rounded-lg border-emerald-500/30 bg-zinc-950/60 backdrop-blur-md hover:border-emerald-400/60 hover:bg-emerald-500/10"
             >
-              <a href="#contact">
-                <Mail size={15} /> Get in touch
-              </a>
+              <Mail size={15} /> Get in touch
             </Button>
             <a
               href={site.cv}
@@ -345,8 +350,12 @@ const Hero = () => {
                 key={item.label}
                 className="rounded-xl border border-white/10 bg-zinc-950/70 p-4 backdrop-blur-md"
               >
-                <div className="font-mono text-[9px] uppercase tracking-wider text-emerald-400/90">{item.label}</div>
-                <div className="mt-2 text-xs leading-5 text-foreground sm:text-[13px]">{item.value}</div>
+                <div className="cursor-default select-none font-mono text-[9px] uppercase tracking-wider text-emerald-400/90">
+                  {item.label}
+                </div>
+                <div className="mt-2 cursor-text select-text text-xs leading-5 text-foreground sm:text-[13px]">
+                  {item.value}
+                </div>
               </div>
             ))}
           </motion.div>

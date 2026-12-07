@@ -14,7 +14,7 @@ const ScrambleLabel = ({ text, prefix = "// ", className }: ScrambleLabelProps) 
     <span
       onMouseEnter={trigger}
       onFocus={trigger}
-      className={cn("inline-block cursor-default font-mono tracking-wider", className)}
+      className={cn("inline-block cursor-default select-none font-mono tracking-wider", className)}
     >
       {prefix}
       {displayText}

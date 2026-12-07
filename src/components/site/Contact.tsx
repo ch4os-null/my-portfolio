@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Check, Copy, FileText, Github, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight, Check, Copy, ExternalLink, FileText, Github, Mail, MessageCircle } from "lucide-react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { focusAreas, site } from "@/content/site";
 import { revealStyle, useScrollReveal } from "@/hooks/use-scroll-reveal";
+import { CONTACT_PREFILL_EVENT, type ContactPrefillDetail } from "@/lib/contact-prefill";
 import { toast } from "sonner";
 import MagneticWrap from "./MagneticWrap";
 import ScrambleLabel from "./ScrambleLabel";
@@ -27,6 +28,8 @@ const initialTouched: TouchedState = { name: false, email: false, topic: false, 
 
 const topicOptions = [
   ...focusAreas.map((area) => area.title),
+  "Private Repo Access",
+  "Architecture & Walkthrough",
   "Engineering Role / Collaboration",
 ];
 
@@ -36,17 +39,70 @@ function validateField<K extends keyof FormState>(key: K, value: string): string
   return parsed.success ? null : parsed.error.issues[0]?.message ?? "Invalid input";
 }
 
+function buildEmailParams(data: Partial<FormState>) {
+  const cleanTopic = (data.topic ?? "").trim() || "Portfolio Inquiry";
+  const cleanName = (data.name ?? "").trim() || "Visitor";
+  const cleanEmail = (data.email ?? "").trim();
+  const cleanMessage = (data.message ?? "").trim();
+  const subject = encodeURIComponent(`${cleanTopic} · Inquiry from ${cleanName}`);
+  const bodyLines = [
+    (data.name ?? "").trim() ? `Name: ${(data.name ?? "").trim()}` : null,
+    cleanEmail ? `Email: ${cleanEmail}` : null,
+    `Topic: ${cleanTopic}`,
+    "",
+    cleanMessage,
+  ].filter((line): line is string => line !== null);
+
+  return {
+    subject,
+    body: encodeURIComponent(bodyLines.join("\n")),
+  };
+}
+
 const Contact = () => {
   const { ref: sectionRef, visible, reduced } = useScrollReveal<HTMLElement>(0.15);
   const [form, setForm] = useState<FormState>(initialForm);
   const [touched, setTouched] = useState<TouchedState>(initialTouched);
   const [copied, setCopied] = useState(false);
+  const [highlightPulse, setHighlightPulse] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
+  const pulseTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
+    const handlePrefill = (event: Event) => {
+      const customEvent = event as CustomEvent<ContactPrefillDetail>;
+      const detail = customEvent.detail;
+      if (!detail) return;
+
+      setForm((current) => ({
+        ...current,
+        topic: detail.topic || current.topic,
+        message: detail.message || current.message,
+      }));
+      setTouched((current) => ({
+        ...current,
+        topic: Boolean(detail.topic),
+        message: Boolean(detail.message),
+      }));
+
+      setHighlightPulse(true);
+      if (pulseTimerRef.current !== null) {
+        window.clearTimeout(pulseTimerRef.current);
+      }
+      pulseTimerRef.current = window.setTimeout(() => {
+        setHighlightPulse(false);
+        pulseTimerRef.current = null;
+      }, 1800);
+    };
+
+    window.addEventListener(CONTACT_PREFILL_EVENT, handlePrefill);
     return () => {
+      window.removeEventListener(CONTACT_PREFILL_EVENT, handlePrefill);
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);
+      }
+      if (pulseTimerRef.current !== null) {
+        window.clearTimeout(pulseTimerRef.current);
       }
     };
   }, []);
@@ -103,12 +159,22 @@ const Contact = () => {
       toast.error(result.error.issues[0]?.message ?? "Check the form details");
       return;
     }
-    const subject = encodeURIComponent(`${result.data.topic} · Inquiry from ${result.data.name}`);
-    const body = encodeURIComponent(
-      `Name: ${result.data.name}\nEmail: ${result.data.email}\nTopic: ${result.data.topic}\n\n${result.data.message}`,
-    );
+    const { subject, body } = buildEmailParams(result.data);
     window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
     toast.success("Your email app is opening with your message.");
+  };
+
+  const handleOpenGmail = () => {
+    setTouched({ name: true, email: true, topic: true, message: true });
+    const result = contactSchema.safeParse(form);
+    if (!result.success) {
+      toast.error(result.error.issues[0]?.message ?? "Fill in your name, email, topic, and message first");
+      return;
+    }
+    const { subject, body } = buildEmailParams(result.data);
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(site.email)}&su=${subject}&body=${body}`;
+    window.open(gmailUrl, "_blank", "noopener,noreferrer");
+    toast.success("Opening Gmail Web compose in a new tab.");
   };
 
   const nameError = getFieldError("name");
@@ -121,8 +187,10 @@ const Contact = () => {
       <div className="container">
         <div style={revealStyle(visible, reduced, 0)} className="mb-12 max-w-3xl">
           <ScrambleLabel text="CONTACT" className="mb-4 text-[10px] uppercase text-emerald-400" />
-          <h2 className="font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">Get in touch.</h2>
-          <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">
+          <h2 className="cursor-default select-none font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
+            Get in touch.
+          </h2>
+          <p className="mt-4 max-w-2xl cursor-text select-text text-sm leading-6 text-muted-foreground">
             Open to Software Engineer, Full-Stack Developer, and Security Researcher roles, collaborations, and production web builds.
           </p>
         </div>
@@ -141,8 +209,10 @@ const Contact = () => {
                   <Mail size={16} />
                 </span>
                 <span className="min-w-0">
-                  <span className="block font-mono text-[9px] uppercase tracking-wider text-muted-foreground">Email</span>
-                  <span className="mt-0.5 block truncate text-sm">{site.email}</span>
+                  <span className="block select-none font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+                    Email
+                  </span>
+                  <span className="mt-0.5 block select-text truncate text-sm">{site.email}</span>
                 </span>
               </a>
               <Button
@@ -189,12 +259,12 @@ const Contact = () => {
 
             <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
               <Button asChild variant="outline" size="sm" className="rounded-lg border-white/15 bg-zinc-900/60">
-                <a href={site.github} target="_blank" rel="noreferrer noopener">
+                <a href={site.github} target="_blank" rel="noopener noreferrer">
                   <Github size={14} /> GitHub
                 </a>
               </Button>
               <Button asChild variant="outline" size="sm" className="rounded-lg border-white/15 bg-zinc-900/60">
-                <a href={site.whatsapp} target="_blank" rel="noreferrer noopener">
+                <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
                   <MessageCircle size={14} /> WhatsApp
                 </a>
               </Button>
@@ -205,13 +275,13 @@ const Contact = () => {
               </Button>
               {site.linkedin && (
                 <Button asChild variant="outline" size="sm" className="rounded-lg border-white/15 bg-zinc-900/60">
-                  <a href={site.linkedin} target="_blank" rel="noreferrer noopener">
+                  <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
                     LinkedIn
                   </a>
                 </Button>
               )}
             </div>
-            <p className="mt-5 max-w-sm text-xs leading-5 text-muted-foreground">
+            <p className="mt-5 max-w-sm cursor-text select-text text-xs leading-5 text-muted-foreground">
               WAT (GMT+1) · Remote-ready with UK, European, and US morning overlap.
             </p>
           </aside>
@@ -220,13 +290,17 @@ const Contact = () => {
             onSubmit={handleSubmit}
             noValidate
             style={revealStyle(visible, reduced, 2)}
-            className="space-y-5 rounded-2xl border border-white/10 bg-zinc-950/70 p-6 backdrop-blur-md sm:p-8"
+            className={`space-y-5 rounded-2xl border bg-zinc-950/70 p-6 backdrop-blur-md transition-all duration-300 sm:p-8 ${
+              highlightPulse
+                ? "border-emerald-400/80 ring-2 ring-emerald-400/60 shadow-[0_0_32px_-6px_rgba(16,185,129,0.55)]"
+                : "border-white/10"
+            }`}
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="mb-2 block font-mono text-[9px] uppercase tracking-wider text-muted-foreground"
+                  className="mb-2 block cursor-default select-none font-mono text-[9px] uppercase tracking-wider text-muted-foreground"
                 >
                   Name
                 </label>
@@ -245,7 +319,7 @@ const Contact = () => {
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="mb-2 block font-mono text-[9px] uppercase tracking-wider text-muted-foreground"
+                  className="mb-2 block cursor-default select-none font-mono text-[9px] uppercase tracking-wider text-muted-foreground"
                 >
                   Email
                 </label>
@@ -265,7 +339,7 @@ const Contact = () => {
             </div>
 
             <div>
-              <label className="mb-2 block font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+              <label className="mb-2 block cursor-default select-none font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
                 Focus area or inquiry type
               </label>
               <Select value={form.topic} onValueChange={(value) => update("topic", value)}>
@@ -290,7 +364,7 @@ const Contact = () => {
             <div>
               <label
                 htmlFor="contact-message"
-                className="mb-2 block font-mono text-[9px] uppercase tracking-wider text-muted-foreground"
+                className="mb-2 block cursor-default select-none font-mono text-[9px] uppercase tracking-wider text-muted-foreground"
               >
                 Message
               </label>
@@ -319,8 +393,19 @@ const Contact = () => {
                   Send message <ArrowRight size={16} />
                 </Button>
               </MagneticWrap>
-              <span className="text-xs text-muted-foreground">Opens your email app with the details filled in.</span>
+              <Button
+                type="button"
+                size="lg"
+                variant="outline"
+                onClick={handleOpenGmail}
+                className="rounded-lg border-emerald-500/30 bg-zinc-900/60 hover:border-emerald-400/60 hover:bg-emerald-500/10"
+              >
+                Open in Gmail (Web) <ExternalLink size={15} />
+              </Button>
             </div>
+            <p className="cursor-text select-text text-xs text-muted-foreground">
+              Use Send message for your default mail app, or Open in Gmail (Web) directly in your browser.
+            </p>
           </form>
         </div>
       </div>
