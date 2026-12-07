@@ -3,9 +3,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const SESSION_KEY = "portfolio_intro_seen";
-const DRAW_DURATION_SEC = 1.2;
-const HOLD_AFTER_DRAW_MS = 300;
-const EXIT_DURATION_SEC = 0.45;
+const DRAW_DURATION_SEC = 2.4;
+const HOLD_AFTER_DRAW_MS = 900;
+const EXIT_DURATION_SEC = 0.6;
+const EASE_IN_OUT_SINE = [0.37, 0, 0.63, 1] as const;
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
 
 const HELLO_PATH =
@@ -76,46 +77,46 @@ const IntroSplash = () => {
           role="presentation"
           aria-hidden="true"
           initial={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: -28, scale: 0.985 }}
+          exit={{ opacity: 0, y: -32, scale: 0.985 }}
           transition={{ duration: EXIT_DURATION_SEC, ease: EASE_OUT_EXPO }}
           className="fixed inset-0 z-[70] flex cursor-default select-none items-center justify-center bg-[#07090b]"
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute h-[340px] w-[540px] rounded-full"
+            className="pointer-events-none absolute h-[min(60vh,460px)] w-[min(92vw,880px)] rounded-full"
             style={{
-              background: "radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, transparent 70%)",
+              background: "radial-gradient(circle, rgba(16, 185, 129, 0.13) 0%, transparent 70%)",
             }}
           />
 
           <svg
             viewBox="0 0 420 160"
             fill="none"
-            className="relative w-[min(82vw,460px)] overflow-visible"
+            className="relative w-[88vw] max-w-[820px] overflow-visible"
             style={{
-              filter: "drop-shadow(0 0 18px rgba(16, 185, 129, 0.25))",
+              filter: "drop-shadow(0 0 22px rgba(16, 185, 129, 0.28))",
             }}
           >
             <motion.path
               d={HELLO_PATH}
               pathLength={1}
               stroke="#FFFFFF"
-              strokeWidth={11}
+              strokeWidth={14}
               strokeLinecap="round"
               strokeLinejoin="round"
               strokeDasharray="1"
               initial={{ strokeDashoffset: 1 }}
               animate={{ strokeDashoffset: 0 }}
-              transition={{ duration: DRAW_DURATION_SEC, ease: EASE_OUT_EXPO }}
+              transition={{ duration: DRAW_DURATION_SEC, ease: EASE_IN_OUT_SINE }}
             />
             <motion.circle
-              cx={364}
+              cx={366}
               cy={116}
-              r={7.5}
+              r={8.5}
               fill="#10B981"
               initial={{ opacity: 0, scale: 0.2 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.22, delay: 1.08, ease: EASE_OUT_EXPO }}
+              transition={{ duration: 0.25, delay: 2.25, ease: EASE_OUT_EXPO }}
             />
           </svg>
         </motion.div>
