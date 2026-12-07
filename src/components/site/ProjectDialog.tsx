@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, Cpu, Github, Layers, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Cpu, ExternalLink, Github, Layers, Lock, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { site, type Project } from "@/content/site";
+import { getPrivateRepoRequestHref, site, type Project } from "@/content/site";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 type Props = { project: Project | null; open: boolean; onOpenChange: (open: boolean) => void };
@@ -11,6 +11,9 @@ type Props = { project: Project | null; open: boolean; onOpenChange: (open: bool
 const ProjectDialog = ({ project, open, onOpenChange }: Props) => {
   const reduced = useReducedMotion();
   if (!project) return null;
+
+  const liveHref = project.liveUrl?.trim();
+  const isPrivate = project.repoVisibility === "private";
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -24,6 +27,15 @@ const ProjectDialog = ({ project, open, onOpenChange }: Props) => {
             <span>{project.year}</span>
             <span aria-hidden="true">·</span>
             <span>{project.role}</span>
+            {isPrivate && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-zinc-900/70 px-2.5 py-0.5 text-muted-foreground">
+                  <Lock size={10} className="text-emerald-400" aria-hidden="true" />
+                  Private Repo · Available on Request
+                </span>
+              </>
+            )}
           </div>
           <DialogHeader className="text-left">
             <DialogTitle className="font-display text-2xl font-semibold sm:text-3xl">{project.title}</DialogTitle>
@@ -148,13 +160,40 @@ const ProjectDialog = ({ project, open, onOpenChange }: Props) => {
             </TabsContent>
           </Tabs>
 
-          <div className="mt-7 flex flex-wrap gap-3 border-t border-white/10 pt-6">
-            <Button asChild variant="outline" size="sm" className="rounded-lg border-white/15 bg-zinc-900/60">
-              <a href={site.github} target="_blank" rel="noreferrer noopener">
-                <Github size={14} /> GitHub profile
-              </a>
-            </Button>
-            <Button asChild variant="default" size="sm" className="rounded-lg bg-emerald-500 text-zinc-950 hover:bg-emerald-400">
+          <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-white/10 pt-6">
+            {liveHref ? (
+              <Button asChild variant="default" size="sm" className="rounded-lg bg-emerald-500 text-zinc-950 hover:bg-emerald-400">
+                <a href={liveHref} target="_blank" rel="noopener noreferrer">
+                  Visit live site <ExternalLink size={14} />
+                </a>
+              </Button>
+            ) : (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled
+                className="rounded-full border-white/10 bg-zinc-900/50 text-muted-foreground"
+              >
+                Storefront coming soon
+              </Button>
+            )}
+
+            {isPrivate ? (
+              <Button asChild variant="outline" size="sm" className="rounded-lg border-white/15 bg-zinc-900/60">
+                <a href={getPrivateRepoRequestHref(project)}>
+                  <Lock size={14} /> Request Repo Access
+                </a>
+              </Button>
+            ) : (
+              <Button asChild variant="outline" size="sm" className="rounded-lg border-white/15 bg-zinc-900/60">
+                <a href={project.repoUrl || site.github} target="_blank" rel="noopener noreferrer">
+                  <Github size={14} /> GitHub profile
+                </a>
+              </Button>
+            )}
+
+            <Button asChild variant="outline" size="sm" className="rounded-lg border-emerald-500/30 bg-zinc-900/60 hover:border-emerald-400/60">
               <a href="#contact" onClick={() => onOpenChange(false)}>
                 Discuss this architecture <ArrowUpRight size={14} />
               </a>

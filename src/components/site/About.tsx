@@ -36,12 +36,13 @@ const About = () => {
         <aside style={revealStyle(visible, reduced, 0)} className="max-w-md">
           <SpotlightCard tilt maxTiltDeg={4} sheen className="rounded-2xl">
             <div className="blueprint-grid border-b border-white/10 p-6 sm:p-7">
-              <div className="flex items-center justify-between gap-4">
-                <span className="flex h-12 w-12 items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/10 font-mono text-base font-semibold tracking-wider text-emerald-400">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/10 font-mono text-base font-semibold tracking-wider text-emerald-400">
                   IA
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-[9px] uppercase tracking-wider text-emerald-400">
-                  <Shield size={11} aria-hidden="true" /> LAUTECH · Cyber Security
+                <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-[9px] uppercase leading-snug tracking-wider text-emerald-400">
+                  <Shield size={11} className="shrink-0" aria-hidden="true" />
+                  <span>Ladoke Akintola University of Technology (LAUTECH) · Cyber Security</span>
                 </span>
               </div>
               <div className="mt-7 font-display text-2xl font-semibold tracking-tight text-foreground">{site.owner}</div>
@@ -100,7 +101,7 @@ const About = () => {
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-          <div className="mt-9 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="mt-9 grid max-w-2xl grid-cols-2 gap-3 lg:grid-cols-[0.8fr_0.8fr_1.85fr_0.8fr]">
             {about.summary.map((item, idx) => (
               <div
                 key={item.label}
@@ -108,7 +109,9 @@ const About = () => {
                 className="rounded-xl border border-white/10 bg-zinc-950/70 p-4 backdrop-blur-md transition-colors hover:border-emerald-500/35"
               >
                 <div className="font-mono text-[9px] uppercase tracking-wider text-emerald-400/90">{item.label}</div>
-                <div className="mt-2 text-sm font-medium text-foreground">{item.value}</div>
+                <div className="mt-2 break-words text-xs font-medium leading-5 text-foreground sm:text-sm">
+                  {item.value}
+                </div>
               </div>
             ))}
           </div>

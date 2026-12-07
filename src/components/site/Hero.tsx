@@ -292,7 +292,7 @@ const Hero = () => {
             className="mt-7 max-w-[620px] text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8"
           >
             I’m <span className="text-foreground">{site.owner}</span>, a{" "}
-            <span className="text-emerald-400">{site.role}</span>, and a Cyber Security undergraduate at LAUTECH. I build production FastAPI backends, Next.js interfaces, and hardened systems designed from the threat model onward.
+            <span className="text-emerald-400">{site.role}</span>, and a Cyber Security undergraduate at Ladoke Akintola University of Technology (LAUTECH). I build production FastAPI backends, Next.js interfaces, and hardened systems designed from the threat model onward.
           </motion.p>
 
           <motion.div
@@ -334,19 +334,19 @@ const Hero = () => {
           <motion.div
             {...entrance}
             transition={{ ...entrance.transition, delay: reduced ? 0 : 0.24 }}
-            className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-3"
+            className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_1fr_1.4fr]"
           >
             {[
               { label: "Core stack", value: "Python · FastAPI · Next.js · TypeScript" },
               { label: "Security posture", value: "BFF httpOnly · Input Hardening" },
-              { label: "Education", value: "B.Tech Cyber Security · LAUTECH" },
+              { label: "Education", value: "B.Tech Cyber Security · Ladoke Akintola University of Technology (LAUTECH)" },
             ].map((item) => (
               <div
                 key={item.label}
                 className="rounded-xl border border-white/10 bg-zinc-950/70 p-4 backdrop-blur-md"
               >
                 <div className="font-mono text-[9px] uppercase tracking-wider text-emerald-400/90">{item.label}</div>
-                <div className="mt-2 text-sm leading-5 text-foreground">{item.value}</div>
+                <div className="mt-2 text-xs leading-5 text-foreground sm:text-[13px]">{item.value}</div>
               </div>
             ))}
           </motion.div>

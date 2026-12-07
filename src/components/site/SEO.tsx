@@ -4,7 +4,7 @@ import { projects, site } from "@/content/site";
 const SEO = () => {
   useEffect(() => {
     const title = `${site.brand} | ${site.role}`;
-    const description = `${site.owner} is a ${site.role} and Cyber Security undergraduate at LAUTECH. ${site.tagline}`;
+    const description = `${site.owner} is a ${site.role} and Cyber Security undergraduate at Ladoke Akintola University of Technology (LAUTECH). ${site.tagline}`;
     const url = window.location.origin;
     document.title = title;
     document.documentElement.lang = "en";

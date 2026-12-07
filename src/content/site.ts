@@ -64,6 +64,9 @@ export type Project = {
   category: string;
   year: string;
   role: string;
+  liveUrl?: string;
+  repoVisibility: "public" | "private";
+  repoUrl?: string;
   summary: string;
   problem: string;
   architecture: string;
@@ -73,6 +76,13 @@ export type Project = {
   tech: string[];
 };
 
+export function getPrivateRepoRequestHref(project: Project): string {
+  const shortName = project.slug === "studenthive" ? "StudentHive" : project.title;
+  const subject = encodeURIComponent(`Private Repo Access Request - ${shortName}`);
+  const body = encodeURIComponent(`Hi Ibrahim, I would like to request access to the ${shortName} repository.`);
+  return `mailto:${site.email}?subject=${subject}&body=${body}`;
+}
+
 export const projects: Project[] = [
   {
     slug: "studenthive",
@@ -80,7 +90,9 @@ export const projects: Project[] = [
     category: "Multi-campus e-commerce & messaging",
     year: "2026",
     role: "Founder & Software Engineer",
-    summary: "A live multi-campus university marketplace launched at LAUTECH (Ogbomoso & Iseyin) with real-time chat, service offers, and onboarded local vendors.",
+    liveUrl: "https://studenthive.com.ng",
+    repoVisibility: "private",
+    summary: "A live multi-campus university marketplace launched at Ladoke Akintola University of Technology (LAUTECH) across Ogbomoso & Iseyin with real-time chat, service offers, and onboarded local vendors.",
     problem: "Campus buyers and student vendors needed a trusted, university-verified marketplace with real-time negotiation and reliable media uploads on mobile networks.",
     architecture: "A Next.js and TypeScript frontend communicates with a FastAPI backend through a BFF layer using httpOnly cookies, backed by PostgreSQL with SQLAlchemy and Alembic migrations.",
     flow: ["Next.js BFF", "FastAPI + Auth", "PostgreSQL", "Cloudinary + Chat"],
@@ -104,6 +116,9 @@ export const projects: Project[] = [
     category: "Technical writing & education",
     year: "2026",
     role: "Author & Software Engineer",
+    liveUrl: " ",
+    repoVisibility: "public",
+    repoUrl: "https://github.com/ch4os-null",
     summary: "A structured series of beginner-friendly programming books covering modern web and backend fundamentals from scratch.",
     problem: "New developers often struggle to bridge the gap between syntax tutorials and understanding how frontend and backend languages work together.",
     architecture: "Step-by-step curriculum spanning HTML, CSS, JavaScript, Node.js, TypeScript, and Python with practical mental models and clean code examples.",
@@ -128,7 +143,7 @@ export const engineeringStandards = [
   {
     number: "01",
     title: "Security built into the architecture",
-    description: "Cyber Security studies at LAUTECH shape every system I build, from BFF httpOnly cookie auth to strict input-length hardening and penetration testing.",
+    description: "Cyber Security studies at Ladoke Akintola University of Technology (LAUTECH) shape every system I build, from BFF httpOnly cookie auth to strict input-length hardening and penetration testing.",
   },
   {
     number: "02",
@@ -179,20 +194,20 @@ export const focusAreas: FocusArea[] = [
 
 export const about = {
   eyebrow: "About Ibrahim Atoyebi",
-  heading: "19-year-old Software Engineer, Full-Stack Developer, and Security Researcher.",
+  heading: "Software Engineer, Full-Stack Developer, and Security Researcher.",
   paragraphs: [
-    "I’m Ibrahim Atoyebi Khalilullah, a 19-year-old Software Engineer, Full-Stack Developer, Security Researcher, and Cyber Security undergraduate at Ladoke Akintola University of Technology (LAUTECH).",
+    "I’m Ibrahim Atoyebi Khalilullah, a Software Engineer, Full-Stack Developer, Security Researcher, and Cyber Security undergraduate at Ladoke Akintola University of Technology (LAUTECH).",
     "I specialize in Python, FastAPI, PostgreSQL, Next.js, and TypeScript, building live products like StudentHive while performing hands-on web application penetration testing, BFF httpOnly session hardening, and input-length validation.",
     "Outside shipping production software on Linux VPS infrastructure, I’m the author of beginner programming books designed to give new developers clear foundations across HTML, CSS, JavaScript, Node.js, TypeScript, and Python.",
   ],
   credentials: [
-    "19 y/o · Cyber Security undergraduate at LAUTECH",
+    "Cyber Security undergraduate at Ladoke Akintola University of Technology (LAUTECH)",
     "Author of beginner programming books",
   ],
   summary: [
     { label: "Backend", value: "FastAPI" },
     { label: "Frontend", value: "Next.js" },
-    { label: "Study", value: "LAUTECH" },
+    { label: "Study", value: "Ladoke Akintola University of Technology (LAUTECH)" },
     { label: "Focus", value: "AppSec" },
   ],
 } as const;

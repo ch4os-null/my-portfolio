@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, GitBranch, Layers } from "lucide-react";
-import { projects, site, type Project } from "@/content/site";
+import { ArrowUpRight, CheckCircle2, ExternalLink, GitBranch, Github, Layers, Lock } from "lucide-react";
+import { getPrivateRepoRequestHref, projects, site, type Project } from "@/content/site";
 import { Button } from "@/components/ui/button";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import MagneticWrap from "./MagneticWrap";
@@ -123,79 +123,115 @@ const Projects = () => {
         </motion.div>
 
         <div className="grid gap-6 lg:grid-cols-2">
-          {projects.map((project, index) => (
-            <motion.article
-              key={project.slug}
-              initial={reduced ? false : { opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: reduced ? 0 : 0.42, delay: reduced ? 0 : index * 0.1, ease: "easeOut" }}
-              className="flex min-w-0"
-            >
-              <SpotlightCard tilt maxTiltDeg={3.5} className="flex w-full flex-col rounded-2xl">
-                <ArchitectureSketch flow={project.flow} index={index} reduced={reduced} />
+          {projects.map((project, index) => {
+            const liveHref = project.liveUrl?.trim();
+            const isPrivate = project.repoVisibility === "private";
+            return (
+              <motion.article
+                key={project.slug}
+                initial={reduced ? false : { opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: reduced ? 0 : 0.42, delay: reduced ? 0 : index * 0.1, ease: "easeOut" }}
+                className="flex min-w-0"
+              >
+                <SpotlightCard tilt maxTiltDeg={3.5} className="flex w-full flex-col rounded-2xl">
+                  <ArchitectureSketch flow={project.flow} index={index} reduced={reduced} />
 
-                <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
-                    <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-emerald-400">
-                      {project.category}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span>{project.year}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{project.role}</span>
-                  </div>
-
-                  <h3 className="font-display text-2xl font-semibold tracking-tight">{project.title}</h3>
-                  <p className="mt-2.5 text-sm leading-6 text-muted-foreground">{project.summary}</p>
-
-                  <ul className="mt-5 space-y-2 border-t border-white/10 pt-4">
-                    {project.reliability.slice(0, 2).map((point) => (
-                      <li key={point} className="flex items-start gap-2 text-xs leading-5 text-foreground/85">
-                        <CheckCircle2 size={13} className="mt-1 shrink-0 text-emerald-400" aria-hidden="true" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-5 flex flex-wrap gap-2 border-t border-white/10 pt-4">
-                    {project.tech.map((item) => (
-                      <span
-                        key={item}
-                        className="rounded-full border border-white/10 bg-zinc-900/70 px-3 py-1 font-mono text-[10px] text-muted-foreground transition-colors group-hover:border-emerald-500/30 group-hover:text-foreground/90"
-                      >
-                        {item}
+                  <div className="flex flex-1 flex-col p-6 sm:p-7">
+                    <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+                      <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-emerald-400">
+                        {project.category}
                       </span>
-                    ))}
-                  </div>
+                      <span aria-hidden="true">·</span>
+                      <span>{project.year}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{project.role}</span>
+                    </div>
 
-                  <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
-                    <MagneticWrap strength={0.18}>
+                    <h3 className="font-display text-2xl font-semibold tracking-tight">{project.title}</h3>
+                    <p className="mt-2.5 text-sm leading-6 text-muted-foreground">{project.summary}</p>
+
+                    <ul className="mt-5 space-y-2 border-t border-white/10 pt-4">
+                      {project.reliability.slice(0, 2).map((point) => (
+                        <li key={point} className="flex items-start gap-2 text-xs leading-5 text-foreground/85">
+                          <CheckCircle2 size={13} className="mt-1 shrink-0 text-emerald-400" aria-hidden="true" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-5 flex flex-wrap gap-2 border-t border-white/10 pt-4">
+                      {project.tech.map((item) => (
+                        <span
+                          key={item}
+                          className="rounded-full border border-white/10 bg-zinc-900/70 px-3 py-1 font-mono text-[10px] text-muted-foreground transition-colors group-hover:border-emerald-500/30 group-hover:text-foreground/90"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="mt-auto flex flex-wrap items-center gap-2.5 border-t border-white/10 pt-5">
+                      {liveHref ? (
+                        <MagneticWrap strength={0.18}>
+                          <Button
+                            asChild
+                            size="sm"
+                            variant="default"
+                            className="rounded-lg bg-emerald-500 text-zinc-950 hover:bg-emerald-400"
+                          >
+                            <a href={liveHref} target="_blank" rel="noopener noreferrer">
+                              Visit live site <ExternalLink size={14} />
+                            </a>
+                          </Button>
+                        </MagneticWrap>
+                      ) : (
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          disabled
+                          className="rounded-full border-white/10 bg-zinc-900/50 text-muted-foreground"
+                        >
+                          Storefront coming soon
+                        </Button>
+                      )}
+
                       <Button
                         type="button"
                         size="sm"
-                        variant="default"
+                        variant="outline"
                         onClick={() => inspect(project)}
-                        className="rounded-lg bg-emerald-500 text-zinc-950 hover:bg-emerald-400"
+                        className="rounded-lg border-emerald-500/30 bg-zinc-900/60 hover:border-emerald-400/60 hover:bg-emerald-500/10"
                       >
                         Inspect breakdown <ArrowUpRight size={14} />
                       </Button>
-                    </MagneticWrap>
-                    <Button asChild size="sm" variant="outline" className="rounded-lg border-white/15 bg-zinc-900/60">
-                      <a
-                        href={site.github}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                        aria-label={`Open ${site.owner} GitHub profile for ${project.title}`}
-                      >
-                        GitHub profile <ArrowUpRight size={14} />
-                      </a>
-                    </Button>
+
+                      {isPrivate ? (
+                        <Button asChild size="sm" variant="outline" className="rounded-lg border-white/15 bg-zinc-900/60">
+                          <a href={getPrivateRepoRequestHref(project)}>
+                            <Lock size={13} /> Request Repo Access
+                          </a>
+                        </Button>
+                      ) : (
+                        <Button asChild size="sm" variant="outline" className="rounded-lg border-white/15 bg-zinc-900/60">
+                          <a
+                            href={project.repoUrl || site.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Open ${site.owner} GitHub profile for ${project.title}`}
+                          >
+                            <Github size={13} /> GitHub profile
+                          </a>
+                        </Button>
+                      )}
+                    </div>
                   </div>
-                </div>
-              </SpotlightCard>
-            </motion.article>
-          ))}
+                </SpotlightCard>
+              </motion.article>
+            );
+          })}
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center">
