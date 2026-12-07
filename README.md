@@ -49,7 +49,7 @@
 
 ### Connect With Me
 <p align="center">
-  <a href="https://github.com/ch4os-null/my-portfolio"><img src="https://img.shields.io/badge/Portfolio-Visit-10B981?style=for-the-badge&logo=google-chrome&logoColor=white" /></a>
+  <a href="https://ibrahimkhalil-portfolio.vercel.app"><img src="https://img.shields.io/badge/Portfolio-Visit-10B981?style=for-the-badge&logo=google-chrome&logoColor=white" /></a>
   <a href="mailto:ch4osnull@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-09090B?style=for-the-badge&logo=gmail&logoColor=10B981" /></a>
   <a href="https://wa.me/2347073234234"><img src="https://img.shields.io/badge/WhatsApp-Message-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" /></a>
   <a href="https://github.com/ch4os-null"><img src="https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white" /></a>
