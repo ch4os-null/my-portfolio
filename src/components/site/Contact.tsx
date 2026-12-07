@@ -269,7 +269,7 @@ const Contact = () => {
                 </a>
               </Button>
               <Button asChild variant="outline" size="sm" className="rounded-lg border-white/15 bg-zinc-900/60">
-                <a href={site.cv} download>
+                <a href={site.cv} download="Ibrahim_Atoyebi_CV.pdf">
                   <FileText size={14} /> Download CV
                 </a>
               </Button>

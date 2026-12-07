@@ -51,7 +51,7 @@ const Navbar = () => {
         <div className="hidden shrink-0 select-none items-center gap-3 md:flex">
           <a
             href={site.cv}
-            download
+            download="Ibrahim_Atoyebi_CV.pdf"
             className="inline-flex items-center gap-1.5 rounded-lg px-2 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             <Download size={14} /> CV
@@ -106,7 +106,7 @@ const Navbar = () => {
                 </a>
               ))}
               <div className="flex items-center gap-3 border-t border-white/10 pt-3">
-                <a href={site.cv} download className="inline-flex min-h-10 items-center gap-2 rounded-lg text-sm text-muted-foreground">
+                <a href={site.cv} download="Ibrahim_Atoyebi_CV.pdf" className="inline-flex min-h-10 items-center gap-2 rounded-lg text-sm text-muted-foreground">
                   <Download size={14} /> Download CV
                 </a>
                 <Button

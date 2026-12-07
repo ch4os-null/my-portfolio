@@ -329,7 +329,7 @@ const Hero = () => {
             </Button>
             <a
               href={site.cv}
-              download
+              download="Ibrahim_Atoyebi_CV.pdf"
               className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2.5 text-sm text-muted-foreground transition-colors hover:text-emerald-400"
             >
               <Download size={15} /> Download CV
