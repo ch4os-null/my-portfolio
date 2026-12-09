@@ -65,7 +65,7 @@ const SecurityArchitectureVisualizer = ({ reduced }: { reduced: boolean }) => {
 
   return (
     <SpotlightCard className="w-full max-w-[560px] cursor-default select-none rounded-2xl border-emerald-500/25 bg-zinc-950/70 shadow-elevated backdrop-blur-md">
-      <div className="flex min-h-12 items-center justify-between gap-3 border-b border-white/10 px-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-3 sm:min-h-12 sm:flex-nowrap sm:px-5 sm:py-0">
         <div className="flex min-w-0 items-center gap-2.5">
           <ShieldCheck size={14} className="shrink-0 text-emerald-400" aria-hidden="true" />
           <span className="truncate font-mono text-[10px] text-muted-foreground">{heroSecurityProfile.label}</span>
@@ -76,10 +76,10 @@ const SecurityArchitectureVisualizer = ({ reduced }: { reduced: boolean }) => {
         </span>
       </div>
 
-      <div className="border-b border-white/10 bg-zinc-900/40 px-5 py-4">
-        <div className="flex items-center justify-between gap-3">
+      <div className="border-b border-white/10 bg-zinc-900/40 px-4 py-3.5 sm:px-5 sm:py-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="font-display text-sm font-semibold text-foreground">{heroSecurityProfile.title}</div>
-          <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-emerald-400">
+          <span className="shrink-0 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-emerald-400">
             Stage {activeNode.code} / 0{controls.length}
           </span>
         </div>
@@ -165,42 +165,63 @@ const SecurityArchitectureVisualizer = ({ reduced }: { reduced: boolean }) => {
             })}
           </svg>
 
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            {controls.map((control, index) => {
-              const Icon = nodeIcons[index] ?? ShieldCheck;
-              const isActive = activeIndex === index;
-              return (
-                <div
-                  key={control.code}
-                  className={`relative flex flex-col items-start overflow-hidden rounded-xl border p-3 text-left transition-all duration-200 ${
-                    isActive
-                      ? "border-emerald-400/75 bg-emerald-500/12 shadow-[0_0_18px_-6px_rgba(16,185,129,0.45)]"
-                      : "border-white/10 bg-zinc-900/60 opacity-80"
-                  }`}
-                >
-                  <div className="flex w-full items-center justify-between gap-1.5">
-                    <span className={`font-mono text-[9px] ${isActive ? "text-emerald-400" : "text-muted-foreground"}`}>
-                      {control.code}
-                    </span>
-                    <Icon size={13} className={isActive ? "text-emerald-400" : "text-muted-foreground"} aria-hidden="true" />
-                  </div>
-                  <span className="mt-2 text-[11px] font-medium leading-4 text-foreground">{control.title}</span>
-                  <span className="mt-1 font-mono text-[9px] text-muted-foreground">{control.layer}</span>
+          <div className="relative pl-6 sm:pl-0">
+            {/* Mobile vertical stage pipeline connector */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-6 left-2 top-6 w-px bg-emerald-500/30 sm:hidden"
+            />
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-4">
+              {controls.map((control, index) => {
+                const Icon = nodeIcons[index] ?? ShieldCheck;
+                const isActive = activeIndex === index;
+                const isPassed = index <= activeIndex;
+                return (
+                  <div key={control.code} className="relative min-w-0">
+                    <span
+                      aria-hidden="true"
+                      className={`absolute -left-[21px] top-4 z-10 h-2.5 w-2.5 rounded-full border transition-colors duration-200 sm:hidden ${
+                        isActive
+                          ? "border-emerald-300 bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.75)]"
+                          : isPassed
+                          ? "border-emerald-400/70 bg-emerald-600"
+                          : "border-emerald-500/40 bg-zinc-900"
+                      }`}
+                    />
+                    <div
+                      className={`relative flex w-full min-w-0 flex-col items-start overflow-hidden rounded-xl border p-3 text-left transition-all duration-200 ${
+                        isActive
+                          ? "border-emerald-400/75 bg-emerald-500/12 shadow-[0_0_18px_-6px_rgba(16,185,129,0.45)]"
+                          : "border-white/10 bg-zinc-900/60 opacity-80"
+                      }`}
+                    >
+                      <div className="flex w-full items-center justify-between gap-1.5">
+                        <span className={`font-mono text-[9px] ${isActive ? "text-emerald-400" : "text-muted-foreground"}`}>
+                          {control.code}
+                        </span>
+                        <Icon size={13} className={isActive ? "text-emerald-400" : "text-muted-foreground"} aria-hidden="true" />
+                      </div>
+                      <span className="mt-2 break-words text-xs font-medium leading-4 text-foreground sm:text-[11px]">
+                        {control.title}
+                      </span>
+                      <span className="mt-1 font-mono text-[9px] text-muted-foreground">{control.layer}</span>
 
-                  <div className="mt-3 h-[2px] w-full overflow-hidden rounded-full bg-white/10">
-                    {isActive && (
-                      <motion.div
-                        key={`progress-${activeIndex}`}
-                        className="h-full w-full origin-left bg-gradient-to-r from-emerald-500 to-emerald-300"
-                        initial={{ scaleX: reduced ? 1 : 0 }}
-                        animate={{ scaleX: 1 }}
-                        transition={{ duration: reduced ? 0 : STAGE_DURATION_MS / 1000, ease: "linear" }}
-                      />
-                    )}
+                      <div className="mt-3 h-[2px] w-full max-w-full overflow-hidden rounded-full bg-white/10">
+                        {isActive && (
+                          <motion.div
+                            key={`progress-${activeIndex}`}
+                            className="h-full w-full origin-left bg-gradient-to-r from-emerald-500 to-emerald-300"
+                            initial={{ scaleX: reduced ? 1 : 0 }}
+                            animate={{ scaleX: 1 }}
+                            transition={{ duration: reduced ? 0 : STAGE_DURATION_MS / 1000, ease: "linear" }}
+                          />
+                        )}
+                      </div>
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
 
@@ -212,19 +233,20 @@ const SecurityArchitectureVisualizer = ({ reduced }: { reduced: boolean }) => {
               animate={{ opacity: 1, y: 0 }}
               exit={reduced ? undefined : { opacity: 0, y: -4 }}
               transition={{ duration: reduced ? 0 : 0.18, ease: "easeOut" }}
+              className="min-w-0"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <ActiveIcon size={14} className="text-emerald-400" aria-hidden="true" />
+                <div className="flex min-w-0 items-center gap-2">
+                  <ActiveIcon size={14} className="shrink-0 text-emerald-400" aria-hidden="true" />
                   <span className="font-display text-sm font-semibold text-foreground">{activeNode.title}</span>
                 </div>
                 <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-emerald-400">
                   {activeNode.layer}
                 </span>
               </div>
-              <div className="mt-2 font-mono text-[11px] text-emerald-400/95">{activeNode.control}</div>
+              <div className="mt-2 break-words font-mono text-[11px] text-emerald-400/95">{activeNode.control}</div>
               <p className="mt-1.5 text-xs leading-5 text-muted-foreground">{activeNode.detail}</p>
-              <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 font-mono text-[10px] text-muted-foreground">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5 font-mono text-[10px] text-muted-foreground">
                 <span>Verified posture</span>
                 <span className="text-foreground">{activeNode.posture}</span>
               </div>
@@ -233,13 +255,16 @@ const SecurityArchitectureVisualizer = ({ reduced }: { reduced: boolean }) => {
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-2 border-t border-white/10 bg-zinc-900/50 p-3 sm:px-4">
+      <div className="grid grid-cols-1 gap-2 border-t border-white/10 bg-zinc-900/50 p-3 sm:grid-cols-3 sm:px-4">
         {heroSecurityProfile.metrics.map((item) => (
-          <div key={item.label} className="min-w-0 rounded-xl border border-white/10 bg-zinc-950/60 px-3 py-2.5">
-            <div className="truncate font-mono text-[8px] uppercase tracking-wider text-muted-foreground sm:text-[9px]">
+          <div
+            key={item.label}
+            className="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-white/10 bg-zinc-950/60 px-3 py-2.5 sm:block"
+          >
+            <div className="truncate font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
               {item.label}
             </div>
-            <div className="mt-1 truncate font-mono text-[10px] text-emerald-400 sm:text-[11px]">{item.value}</div>
+            <div className="truncate font-mono text-[11px] text-emerald-400 sm:mt-1">{item.value}</div>
           </div>
         ))}
       </div>
@@ -262,15 +287,15 @@ const Hero = () => {
 
   return (
     <section id="home" className="section-anchor relative border-b border-white/10 bg-transparent">
-      <div className="container relative grid min-h-[calc(100svh-4rem)] items-center gap-12 py-16 lg:grid-cols-[1.03fr_0.97fr] lg:gap-12 lg:py-20">
+      <div className="container relative grid min-h-[calc(100svh-4rem)] items-center gap-10 pt-24 pb-14 sm:pt-28 sm:pb-16 lg:grid-cols-[1.03fr_0.97fr] lg:gap-12 lg:py-20">
         <div className="min-w-0">
           <motion.div
             {...entrance}
             onMouseEnter={triggerStatusScramble}
-            className="mb-8 inline-flex max-w-full cursor-default select-none items-center gap-2.5 rounded-full border border-emerald-500/30 bg-zinc-950/70 px-3.5 py-2 backdrop-blur-md transition-colors hover:border-emerald-400/55"
+            className="mb-6 inline-flex max-w-full cursor-default select-none items-center gap-2.5 rounded-full border border-emerald-500/30 bg-zinc-950/70 px-3.5 py-2 backdrop-blur-md transition-colors hover:border-emerald-400/55 sm:mb-8"
           >
             <span className="status-pulse h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
-            <span className="truncate font-mono text-[9px] uppercase tracking-wider text-muted-foreground sm:text-[10px]">
+            <span className="min-w-0 break-words font-mono text-[9px] uppercase leading-snug tracking-wider text-muted-foreground sm:truncate sm:text-[10px]">
               {scrambledStatus}
             </span>
           </motion.div>
@@ -278,7 +303,7 @@ const Hero = () => {
           <motion.h1
             {...entrance}
             transition={{ ...entrance.transition, delay: reduced ? 0 : 0.06 }}
-            className="max-w-[740px] cursor-default select-none font-display text-5xl font-semibold leading-[1.04] text-foreground sm:text-6xl lg:text-7xl"
+            className="max-w-[740px] cursor-default select-none font-display text-3xl font-semibold leading-[1.08] text-foreground sm:text-5xl sm:leading-[1.04] md:text-6xl lg:text-7xl"
           >
             Engineering
             <br />
@@ -290,7 +315,7 @@ const Hero = () => {
           <motion.p
             {...entrance}
             transition={{ ...entrance.transition, delay: reduced ? 0 : 0.12 }}
-            className="mt-7 max-w-[620px] cursor-text select-text text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8"
+            className="mt-6 max-w-[620px] cursor-text select-text text-sm leading-6 text-muted-foreground sm:mt-7 sm:text-lg sm:leading-8"
           >
             I’m <span className="text-foreground">{site.owner}</span>, a{" "}
             <span className="text-emerald-400">{site.role}</span>, and a Cyber Security undergraduate at Ladoke Akintola University of Technology (LAUTECH). I build production FastAPI backends, Next.js interfaces, and hardened systems designed from the threat model onward.
@@ -299,14 +324,14 @@ const Hero = () => {
           <motion.div
             {...entrance}
             transition={{ ...entrance.transition, delay: reduced ? 0 : 0.18 }}
-            className="mt-8 flex flex-wrap items-center gap-3"
+            className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center"
           >
-            <MagneticWrap>
+            <MagneticWrap className="w-full sm:w-auto">
               <Button
                 asChild
                 size="lg"
                 variant="default"
-                className="rounded-lg bg-emerald-500 text-zinc-950 hover:bg-emerald-400"
+                className="min-h-[44px] w-full justify-center rounded-lg bg-emerald-500 text-zinc-950 hover:bg-emerald-400 sm:w-auto"
               >
                 <a href="#systems">
                   Explore selected systems <ArrowRight size={16} />
@@ -323,14 +348,14 @@ const Hero = () => {
                   message: "Hi Ibrahim, I'd like to get in touch regarding a software engineering role or collaboration.",
                 })
               }
-              className="rounded-lg border-emerald-500/30 bg-zinc-950/60 backdrop-blur-md hover:border-emerald-400/60 hover:bg-emerald-500/10"
+              className="min-h-[44px] w-full justify-center rounded-lg border-emerald-500/30 bg-zinc-950/60 backdrop-blur-md hover:border-emerald-400/60 hover:bg-emerald-500/10 sm:w-auto"
             >
               <Mail size={15} /> Get in touch
             </Button>
             <a
               href={site.cv}
               download="Ibrahim_Atoyebi_CV.pdf"
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2.5 text-sm text-muted-foreground transition-colors hover:text-emerald-400"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-3 text-sm text-muted-foreground transition-colors hover:border-emerald-500/35 hover:text-emerald-400 sm:w-auto sm:justify-start sm:border-transparent sm:px-2.5"
             >
               <Download size={15} /> Download CV
             </a>
@@ -339,7 +364,7 @@ const Hero = () => {
           <motion.div
             {...entrance}
             transition={{ ...entrance.transition, delay: reduced ? 0 : 0.24 }}
-            className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_1fr_1.4fr]"
+            className="mt-10 grid grid-cols-1 gap-3 sm:mt-12 sm:grid-cols-[1fr_1fr_1.4fr]"
           >
             {[
               { label: "Core stack", value: "Python · FastAPI · Next.js · TypeScript" },
@@ -348,12 +373,12 @@ const Hero = () => {
             ].map((item) => (
               <div
                 key={item.label}
-                className="rounded-xl border border-white/10 bg-zinc-950/70 p-4 backdrop-blur-md"
+                className="min-w-0 rounded-xl border border-white/10 bg-zinc-950/70 p-4 backdrop-blur-md"
               >
                 <div className="cursor-default select-none font-mono text-[9px] uppercase tracking-wider text-emerald-400/90">
                   {item.label}
                 </div>
-                <div className="mt-2 cursor-text select-text text-xs leading-5 text-foreground sm:text-[13px]">
+                <div className="mt-2 cursor-text select-text break-words text-xs leading-5 text-foreground sm:text-[13px]">
                   {item.value}
                 </div>
               </div>
@@ -369,7 +394,7 @@ const Hero = () => {
           <SecurityArchitectureVisualizer reduced={reduced} />
           <a
             href="#systems"
-            className="mt-8 inline-flex items-center gap-2 rounded-lg text-xs text-muted-foreground transition-colors hover:text-emerald-400 lg:hidden"
+            className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-lg text-xs text-muted-foreground transition-colors hover:text-emerald-400 sm:mt-8 lg:hidden"
           >
             Explore selected systems <ArrowDownRight size={14} />
           </a>

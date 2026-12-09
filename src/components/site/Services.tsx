@@ -66,7 +66,7 @@ const Services = () => {
         <div
           onPointerMove={handlePointerMove}
           onPointerLeave={clearSpotlight}
-          className="grid gap-5"
+          className="grid grid-cols-1 gap-5"
         >
           {focusAreas.map((area, index) => (
             <article
@@ -75,7 +75,7 @@ const Services = () => {
                 cardRefs.current[index] = el;
               }}
               style={revealStyle(visible, reduced, index + 1)}
-              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-zinc-950/70 p-6 backdrop-blur-md transition-[transform,border-color,background-color] duration-300 ease-out hover:-translate-y-1 hover:border-emerald-500/40 md:p-8"
+              className="group relative min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-zinc-950/70 p-5 backdrop-blur-md transition-[transform,border-color,background-color] duration-300 ease-out hover:-translate-y-1 hover:border-emerald-500/40 sm:p-6 md:p-8"
             >
               {/* Clearly visible cursor-following emerald spotlight glow across surface and border */}
               <div
@@ -100,8 +100,8 @@ const Services = () => {
                 }}
               />
 
-              <div className="relative z-10 grid gap-5 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-10">
-                <div className="flex cursor-default select-none items-start gap-4">
+              <div className="relative z-10 grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-10">
+                <div className="flex min-w-0 cursor-default select-none items-start gap-4">
                   <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 font-mono text-[10px] tracking-wider text-emerald-400">
                     0{index + 1}
                   </span>
@@ -109,11 +109,11 @@ const Services = () => {
                     {area.title}
                   </h3>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="max-w-2xl cursor-text select-text text-sm leading-6 text-muted-foreground">
                     {area.description}
                   </p>
-                  <ul className="mt-4 grid cursor-text select-text gap-2.5 sm:grid-cols-2">
+                  <ul className="mt-4 grid cursor-text select-text grid-cols-1 gap-2.5 sm:grid-cols-2">
                     {area.deliverables.map((item) => (
                       <li
                         key={item}

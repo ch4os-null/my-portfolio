@@ -23,18 +23,20 @@ const Index = () => (
     >
       Skip to content
     </a>
-    <Navbar />
-    <main id="main" className="relative z-10 min-h-screen overflow-x-clip bg-transparent">
-      <Hero />
-      <Projects />
-      <SecurityNotes />
-      <Services />
-      <Process />
-      <WhyMe />
-      <About />
-      <Contact />
-    </main>
-    <Footer />
+    <div className="min-h-screen overflow-x-clip">
+      <Navbar />
+      <main id="main" className="relative z-10 min-w-0 bg-transparent">
+        <Hero />
+        <Projects />
+        <SecurityNotes />
+        <Services />
+        <Process />
+        <WhyMe />
+        <About />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
   </>
 );
 

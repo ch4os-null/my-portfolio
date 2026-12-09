@@ -37,9 +37,11 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
     background-color: #07090b;
+    overflow-x: clip;
   }
   body {
     @apply bg-transparent text-foreground antialiased;
+    overflow-x: clip;
     font-family: "DM Sans", system-ui, sans-serif;
     font-feature-settings: "ss01", "ss02";
     -webkit-font-smoothing: antialiased;

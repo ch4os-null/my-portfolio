@@ -79,7 +79,7 @@ const IntroSplash = () => {
           initial={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: -32, scale: 0.985 }}
           transition={{ duration: EXIT_DURATION_SEC, ease: EASE_OUT_EXPO }}
-          className="fixed inset-0 z-[70] flex cursor-default select-none items-center justify-center bg-[#07090b]"
+          className="fixed inset-0 z-[70] flex cursor-default select-none items-center justify-center overflow-hidden bg-[#07090b] px-4 sm:px-6"
         >
           <div
             aria-hidden="true"

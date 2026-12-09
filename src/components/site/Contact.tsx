@@ -195,12 +195,12 @@ const Contact = () => {
           </p>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10">
           <aside
             style={revealStyle(visible, reduced, 1)}
-            className="rounded-2xl border border-white/10 bg-zinc-950/70 p-6 backdrop-blur-md sm:p-7"
+            className="min-w-0 rounded-2xl border border-white/10 bg-zinc-950/70 p-5 backdrop-blur-md sm:p-7"
           >
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-zinc-900/60 p-4">
+            <div className="flex flex-col items-stretch justify-between gap-3 rounded-xl border border-white/10 bg-zinc-900/60 p-4 sm:flex-row sm:items-center">
               <a
                 href={`mailto:${site.email}`}
                 className="flex min-w-0 items-start gap-3 rounded-lg text-foreground transition-colors hover:text-emerald-400"
@@ -212,7 +212,7 @@ const Contact = () => {
                   <span className="block select-none font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
                     Email
                   </span>
-                  <span className="mt-0.5 block select-text truncate text-sm">{site.email}</span>
+                  <span className="mt-0.5 block select-text break-all text-sm sm:truncate">{site.email}</span>
                 </span>
               </a>
               <Button
@@ -221,7 +221,7 @@ const Contact = () => {
                 size="sm"
                 onClick={handleCopyEmail}
                 aria-label="Copy email address"
-                className={`shrink-0 gap-1.5 rounded-lg transition-all duration-200 ${
+                className={`min-h-[44px] w-full shrink-0 justify-center gap-1.5 rounded-lg transition-all duration-200 sm:min-h-8 sm:w-auto ${
                   copied
                     ? "rounded-full border-emerald-400/70 bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/20 hover:text-emerald-300"
                     : "border-white/15 bg-zinc-950/70 hover:border-emerald-500/45 hover:text-emerald-400"
@@ -257,24 +257,44 @@ const Contact = () => {
               </Button>
             </div>
 
-            <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
-              <Button asChild variant="outline" size="sm" className="rounded-lg border-white/15 bg-zinc-900/60">
+            <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <Button
+                asChild
+                variant="outline"
+                size="sm"
+                className="min-h-[44px] rounded-lg border-white/15 bg-zinc-900/60 sm:min-h-9"
+              >
                 <a href={site.github} target="_blank" rel="noopener noreferrer">
                   <Github size={14} /> GitHub
                 </a>
               </Button>
-              <Button asChild variant="outline" size="sm" className="rounded-lg border-white/15 bg-zinc-900/60">
+              <Button
+                asChild
+                variant="outline"
+                size="sm"
+                className="min-h-[44px] rounded-lg border-white/15 bg-zinc-900/60 sm:min-h-9"
+              >
                 <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
                   <MessageCircle size={14} /> WhatsApp
                 </a>
               </Button>
-              <Button asChild variant="outline" size="sm" className="rounded-lg border-white/15 bg-zinc-900/60">
+              <Button
+                asChild
+                variant="outline"
+                size="sm"
+                className="min-h-[44px] rounded-lg border-white/15 bg-zinc-900/60 sm:min-h-9"
+              >
                 <a href={site.cv} download="Ibrahim_Atoyebi_CV.pdf">
                   <FileText size={14} /> Download CV
                 </a>
               </Button>
               {site.linkedin && (
-                <Button asChild variant="outline" size="sm" className="rounded-lg border-white/15 bg-zinc-900/60">
+                <Button
+                  asChild
+                  variant="outline"
+                  size="sm"
+                  className="min-h-[44px] rounded-lg border-white/15 bg-zinc-900/60 sm:min-h-9"
+                >
                   <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
                     LinkedIn
                   </a>
@@ -290,13 +310,13 @@ const Contact = () => {
             onSubmit={handleSubmit}
             noValidate
             style={revealStyle(visible, reduced, 2)}
-            className={`space-y-5 rounded-2xl border bg-zinc-950/70 p-6 backdrop-blur-md transition-all duration-300 sm:p-8 ${
+            className={`min-w-0 space-y-5 rounded-2xl border bg-zinc-950/70 p-5 backdrop-blur-md transition-all duration-300 sm:p-8 ${
               highlightPulse
                 ? "border-emerald-400/80 ring-2 ring-emerald-400/60 shadow-[0_0_32px_-6px_rgba(16,185,129,0.55)]"
                 : "border-white/10"
             }`}
           >
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="contact-name"
@@ -382,13 +402,13 @@ const Contact = () => {
               {messageError && <p className="mt-1.5 font-mono text-[10px] text-rose-400">{messageError}</p>}
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <MagneticWrap strength={0.22}>
+            <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
+              <MagneticWrap strength={0.22} className="w-full sm:w-auto">
                 <Button
                   type="submit"
                   size="lg"
                   variant="default"
-                  className="rounded-lg bg-emerald-500 text-zinc-950 hover:bg-emerald-400"
+                  className="min-h-[44px] w-full justify-center rounded-lg bg-emerald-500 text-zinc-950 hover:bg-emerald-400 sm:w-auto"
                 >
                   Send message <ArrowRight size={16} />
                 </Button>
@@ -398,7 +418,7 @@ const Contact = () => {
                 size="lg"
                 variant="outline"
                 onClick={handleOpenGmail}
-                className="rounded-lg border-emerald-500/30 bg-zinc-900/60 hover:border-emerald-400/60 hover:bg-emerald-500/10"
+                className="min-h-[44px] w-full justify-center rounded-lg border-emerald-500/30 bg-zinc-900/60 hover:border-emerald-400/60 hover:bg-emerald-500/10 sm:w-auto"
               >
                 Open in Gmail (Web) <ExternalLink size={15} />
               </Button>

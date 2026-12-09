@@ -25,9 +25,9 @@ const ProjectDialog = ({ project, open, onOpenChange }: Props) => {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto rounded-2xl border-emerald-500/25 bg-zinc-950/90 p-0 backdrop-blur-md sm:rounded-2xl">
-        <div className="blueprint-grid border-b border-white/10 px-6 py-7 sm:px-8">
-          <div className="mb-3 flex cursor-default select-none flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+      <DialogContent className="max-h-[88dvh] w-[94vw] max-w-3xl overflow-y-auto rounded-2xl border-emerald-500/25 bg-zinc-950/90 p-0 backdrop-blur-md sm:rounded-2xl">
+        <div className="blueprint-grid border-b border-white/10 px-5 py-6 sm:px-8 sm:py-7">
+          <div className="mb-3 flex cursor-default select-none flex-wrap items-center gap-x-2 gap-y-1 pr-8 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
             <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-emerald-400">
               {project.category}
             </span>
@@ -55,24 +55,24 @@ const ProjectDialog = ({ project, open, onOpenChange }: Props) => {
           </DialogHeader>
         </div>
 
-        <div className="px-6 py-6 sm:px-8">
+        <div className="px-5 py-5 sm:px-8 sm:py-6">
           <Tabs key={project.slug} defaultValue="architecture" className="w-full">
-            <TabsList className="grid h-auto w-full select-none grid-cols-3 gap-1 rounded-xl border border-white/10 bg-zinc-900/70 p-1">
+            <TabsList className="flex h-auto w-full select-none items-center gap-1 overflow-x-auto rounded-xl border border-white/10 bg-zinc-900/70 p-1 sm:grid sm:grid-cols-3">
               <TabsTrigger
                 value="architecture"
-                className="gap-1.5 rounded-lg py-2 text-xs data-[state=active]:border data-[state=active]:border-emerald-500/35 data-[state=active]:bg-emerald-500/12 data-[state=active]:text-emerald-400"
+                className="min-h-[40px] shrink-0 gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-xs data-[state=active]:border data-[state=active]:border-emerald-500/35 data-[state=active]:bg-emerald-500/12 data-[state=active]:text-emerald-400 sm:min-h-0 sm:px-2"
               >
                 <Layers size={13} className="hidden sm:inline" /> Architecture
               </TabsTrigger>
               <TabsTrigger
                 value="security"
-                className="gap-1.5 rounded-lg py-2 text-xs data-[state=active]:border data-[state=active]:border-emerald-500/35 data-[state=active]:bg-emerald-500/12 data-[state=active]:text-emerald-400"
+                className="min-h-[40px] shrink-0 gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-xs data-[state=active]:border data-[state=active]:border-emerald-500/35 data-[state=active]:bg-emerald-500/12 data-[state=active]:text-emerald-400 sm:min-h-0 sm:px-2"
               >
                 <ShieldCheck size={13} className="hidden sm:inline" /> Security &amp; Reliability
               </TabsTrigger>
               <TabsTrigger
                 value="stack"
-                className="gap-1.5 rounded-lg py-2 text-xs data-[state=active]:border data-[state=active]:border-emerald-500/35 data-[state=active]:bg-emerald-500/12 data-[state=active]:text-emerald-400"
+                className="min-h-[40px] shrink-0 gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-xs data-[state=active]:border data-[state=active]:border-emerald-500/35 data-[state=active]:bg-emerald-500/12 data-[state=active]:text-emerald-400 sm:min-h-0 sm:px-2"
               >
                 <Cpu size={13} className="hidden sm:inline" /> Tech Stack
               </TabsTrigger>
@@ -176,9 +176,14 @@ const ProjectDialog = ({ project, open, onOpenChange }: Props) => {
             </TabsContent>
           </Tabs>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-white/10 pt-6">
+          <div className="mt-7 flex flex-col gap-2.5 border-t border-white/10 pt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
             {liveHref ? (
-              <Button asChild variant="default" size="sm" className="rounded-lg bg-emerald-500 text-zinc-950 hover:bg-emerald-400">
+              <Button
+                asChild
+                variant="default"
+                size="sm"
+                className="min-h-[44px] w-full justify-center rounded-lg bg-emerald-500 text-zinc-950 hover:bg-emerald-400 sm:min-h-9 sm:w-auto"
+              >
                 <a href={liveHref} target="_blank" rel="noopener noreferrer">
                   Visit live site <ExternalLink size={14} />
                 </a>
@@ -189,7 +194,7 @@ const ProjectDialog = ({ project, open, onOpenChange }: Props) => {
                 variant="outline"
                 size="sm"
                 disabled
-                className="rounded-full border-white/10 bg-zinc-900/50 text-muted-foreground"
+                className="min-h-[44px] w-full justify-center rounded-full border-white/10 bg-zinc-900/50 text-muted-foreground sm:min-h-9 sm:w-auto"
               >
                 Storefront coming soon
               </Button>
@@ -206,12 +211,17 @@ const ProjectDialog = ({ project, open, onOpenChange }: Props) => {
                     `Hi Ibrahim, I'd like to request access to the private ${shortName} repository.`,
                   )
                 }
-                className="rounded-lg border-white/15 bg-zinc-900/60 hover:border-emerald-500/40"
+                className="min-h-[44px] w-full justify-center rounded-lg border-white/15 bg-zinc-900/60 hover:border-emerald-500/40 sm:min-h-9 sm:w-auto"
               >
                 <Lock size={14} /> Request Repo Access
               </Button>
             ) : (
-              <Button asChild variant="outline" size="sm" className="rounded-lg border-white/15 bg-zinc-900/60">
+              <Button
+                asChild
+                variant="outline"
+                size="sm"
+                className="min-h-[44px] w-full justify-center rounded-lg border-white/15 bg-zinc-900/60 sm:min-h-9 sm:w-auto"
+              >
                 <a href={publicRepoHref} target="_blank" rel="noopener noreferrer">
                   <Github size={14} /> View GitHub Repo
                 </a>
@@ -228,7 +238,7 @@ const ProjectDialog = ({ project, open, onOpenChange }: Props) => {
                   `Hi Ibrahim, I'd like to discuss the architecture of ${project.title}.`,
                 )
               }
-              className="rounded-lg border-emerald-500/30 bg-zinc-900/60 hover:border-emerald-400/60"
+              className="min-h-[44px] w-full justify-center rounded-lg border-emerald-500/30 bg-zinc-900/60 hover:border-emerald-400/60 sm:min-h-9 sm:w-auto"
             >
               Discuss this architecture <ArrowUpRight size={14} />
             </Button>

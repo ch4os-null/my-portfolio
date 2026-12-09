@@ -28,12 +28,12 @@ const Navbar = () => {
 
   return (
     <header className="sticky top-0 z-50 h-16 border-b border-white/10 bg-zinc-950/75 backdrop-blur-md">
-      <div className="container flex h-full items-center justify-between gap-5">
-        <a href="#home" className="flex shrink-0 select-none items-center gap-2.5 rounded-lg" aria-label={`${site.brand} home`}>
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/10 font-mono text-[11px] font-semibold tracking-wider text-emerald-400">
+      <div className="container flex h-full items-center justify-between gap-3 sm:gap-5">
+        <a href="#home" className="flex min-w-0 shrink-0 select-none items-center gap-2.5 rounded-lg" aria-label={`${site.brand} home`}>
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/10 font-mono text-[11px] font-semibold tracking-wider text-emerald-400">
             IA
           </span>
-          <span className="font-display text-sm font-semibold text-foreground">{site.brand}</span>
+          <span className="truncate font-display text-sm font-semibold text-foreground">{site.brand}</span>
         </a>
 
         <nav aria-label="Main navigation" className="hidden select-none items-center gap-0.5 lg:flex">
@@ -73,7 +73,7 @@ const Navbar = () => {
           type="button"
           variant="ghost"
           size="icon"
-          className="rounded-lg lg:hidden"
+          className="min-h-[44px] min-w-[44px] shrink-0 rounded-lg lg:hidden"
           onClick={() => setOpen((value) => !value)}
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
@@ -92,21 +92,25 @@ const Navbar = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={reduced ? undefined : { opacity: 0, y: -6 }}
             transition={{ duration: reduced ? 0 : 0.18, ease: "easeOut" }}
-            className="absolute inset-x-0 top-full select-none rounded-b-2xl border-b border-white/10 bg-zinc-950/90 px-6 py-4 shadow-elevated backdrop-blur-md lg:hidden"
+            className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] select-none overflow-y-auto rounded-b-2xl border-b border-white/10 bg-zinc-950/95 px-4 py-4 shadow-elevated backdrop-blur-md sm:px-6 lg:hidden"
           >
-            <div className="container flex flex-col gap-1">
+            <div className="flex flex-col gap-1">
               {links.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-lg px-2 py-3 text-sm text-muted-foreground hover:text-emerald-400"
+                  className="flex min-h-[44px] items-center rounded-lg px-2 text-sm text-muted-foreground hover:text-emerald-400"
                 >
                   {link.label}
                 </a>
               ))}
-              <div className="flex items-center gap-3 border-t border-white/10 pt-3">
-                <a href={site.cv} download="Ibrahim_Atoyebi_CV.pdf" className="inline-flex min-h-10 items-center gap-2 rounded-lg text-sm text-muted-foreground">
+              <div className="mt-1 flex flex-wrap items-center gap-3 border-t border-white/10 pt-3">
+                <a
+                  href={site.cv}
+                  download="Ibrahim_Atoyebi_CV.pdf"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg px-2 text-sm text-muted-foreground hover:text-foreground"
+                >
                   <Download size={14} /> Download CV
                 </a>
                 <Button
@@ -116,7 +120,7 @@ const Navbar = () => {
                     setOpen(false);
                     triggerContactPrefill(GET_IN_TOUCH_PREFILL, 60);
                   }}
-                  className="ml-auto rounded-lg bg-emerald-500 text-zinc-950 hover:bg-emerald-400"
+                  className="ml-auto min-h-[44px] rounded-lg bg-emerald-500 px-4 text-zinc-950 hover:bg-emerald-400"
                 >
                   Get in touch
                 </Button>

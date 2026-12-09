@@ -34,10 +34,10 @@ const WhyMe = () => {
           </p>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           {engineeringStandards.map((item, index) => (
-            <article key={item.number} style={revealStyle(visible, reduced, index + 1)} className="flex">
-              <SpotlightCard className="min-h-[195px] w-full rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/45 sm:p-8">
+            <article key={item.number} style={revealStyle(visible, reduced, index + 1)} className="flex min-w-0">
+              <SpotlightCard className="min-h-0 w-full rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/45 sm:min-h-[195px] sm:p-8">
                 {/* Animated emerald top-edge accent beam on hover */}
                 <span
                   aria-hidden="true"
@@ -63,7 +63,7 @@ const WhyMe = () => {
         <div
           ref={stackRef}
           style={revealStyle(stackVisible, reduced, 0)}
-          className="mt-14 rounded-2xl border border-white/10 bg-zinc-950/70 p-6 backdrop-blur-md sm:p-8"
+          className="mt-14 rounded-2xl border border-white/10 bg-zinc-950/70 p-5 backdrop-blur-md sm:p-8"
         >
           <div className="flex flex-col gap-2 border-b border-white/10 pb-5 sm:flex-row sm:items-baseline sm:justify-between">
             <h3 className="cursor-default select-none font-display text-xl font-semibold">Technical stack</h3>
@@ -80,20 +80,20 @@ const WhyMe = () => {
                   key={row.label}
                   onMouseEnter={() => setHoveredRow(row.label)}
                   style={revealStyle(stackVisible, reduced, rowIndex + 1)}
-                  className={`grid cursor-default select-none gap-3 rounded-xl border px-4 py-4 transition-all duration-200 sm:grid-cols-[220px_1fr] sm:items-center sm:gap-6 ${
+                  className={`grid min-w-0 cursor-default select-none gap-3 rounded-xl border px-3 py-4 transition-all duration-200 sm:grid-cols-[220px_1fr] sm:items-center sm:gap-6 sm:px-4 ${
                     isHighlighted
                       ? "scale-[1.01] border-emerald-500/45 bg-emerald-500/[0.06] shadow-[0_0_24px_-12px_rgba(16,185,129,0.5)]"
                       : "border-transparent bg-transparent"
                   } ${isDimmed ? "opacity-40" : "opacity-100"}`}
                 >
                   <div
-                    className={`font-mono text-[10px] uppercase tracking-wider transition-colors duration-200 ${
+                    className={`min-w-0 break-words font-mono text-[10px] uppercase tracking-wider transition-colors duration-200 ${
                       isHighlighted ? "text-emerald-300" : "text-emerald-400/90"
                     }`}
                   >
                     {row.label}
                   </div>
-                  <div className="flex flex-wrap gap-2 text-sm text-foreground/85">
+                  <div className="flex min-w-0 flex-wrap gap-2 text-sm text-foreground/85">
                     {row.items.map((item) => (
                       <span
                         key={item}

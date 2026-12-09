@@ -49,7 +49,7 @@ const AmbientBackground = () => {
     let lastPacketSpawn = 0;
 
     const createNodes = (w: number, h: number): NodePoint[] => {
-      const total = w < 640 ? 40 : w < 1024 ? 56 : 68;
+      const total = w < 768 ? 32 : w < 1024 ? 56 : 68;
       return Array.from({ length: total }, (_, idx) => {
         const isForeground = idx % 9 !== 0 && idx % 5 !== 0; // ~68% foreground, ~32% recessed background
         const depth: 0 | 1 = isForeground ? 1 : 0;

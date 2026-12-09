@@ -32,11 +32,11 @@ const SecurityNotes = () => {
           </p>
         </div>
 
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
           {securityNotes.map((note, index) => (
             <article key={note.code} style={revealStyle(visible, reduced, index + 1)} className="flex min-w-0">
-              <SpotlightCard className="flex w-full flex-col rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1">
-                <div className="mb-5 flex cursor-default select-none items-center justify-between gap-3">
+              <SpotlightCard className="flex w-full flex-col rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-1 sm:p-6">
+                <div className="mb-5 flex cursor-default select-none flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 font-mono text-[10px] text-emerald-400">
                     {note.code}
                   </span>

@@ -38,8 +38,8 @@ const ArchitectureSketch = ({
   }, [flow.length, index, reduced]);
 
   return (
-    <div className="blueprint-grid flex min-h-[210px] flex-col justify-between border-b border-white/10 p-5 sm:p-6">
-      <div className="flex cursor-default select-none items-center justify-between gap-3 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+    <div className="blueprint-grid flex min-h-[210px] flex-col justify-between border-b border-white/10 p-4 sm:p-6">
+      <div className="flex cursor-default select-none flex-wrap items-center justify-between gap-2 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
         <span className="inline-flex items-center gap-2 text-emerald-400">
           <GitBranch size={12} /> System 0{index + 1} · Architecture map
         </span>
@@ -48,7 +48,7 @@ const ArchitectureSketch = ({
         </span>
       </div>
 
-      <div className="my-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="my-4 grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-2 sm:grid-cols-4 sm:gap-3">
         {flow.map((node, nodeIndex) => {
           const isPulsing = !reduced && pulseStep === nodeIndex;
           return (
@@ -84,7 +84,7 @@ const ArchitectureSketch = ({
         })}
       </div>
 
-      <div className="flex cursor-default select-none items-center justify-between gap-3 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+      <div className="flex cursor-default select-none flex-wrap items-center justify-between gap-2 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
         <span>Production &amp; engineering build</span>
         <span className="text-emerald-400/80">Architecture &amp; defense flow</span>
       </div>
@@ -123,7 +123,7 @@ const Projects = () => {
           </p>
         </motion.div>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {projects.map((project, index) => {
             const liveHref = project.liveUrl?.trim();
             const isPrivate = project.repoVisibility === "private";
@@ -142,7 +142,7 @@ const Projects = () => {
                 <SpotlightCard tilt maxTiltDeg={3.5} className="flex w-full flex-col rounded-2xl">
                   <ArchitectureSketch flow={project.flow} index={index} reduced={reduced} />
 
-                  <div className="flex flex-1 flex-col p-6 sm:p-7">
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <div className="mb-3 flex cursor-default select-none flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
                       <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-emerald-400">
                         {project.category}
@@ -180,14 +180,14 @@ const Projects = () => {
                       ))}
                     </div>
 
-                    <div className="mt-auto flex flex-wrap items-center gap-2.5 border-t border-white/10 pt-5">
+                    <div className="mt-auto flex flex-col gap-2.5 border-t border-white/10 pt-5 sm:flex-row sm:flex-wrap sm:items-center">
                       {liveHref ? (
-                        <MagneticWrap strength={0.18}>
+                        <MagneticWrap strength={0.18} className="w-full sm:w-auto">
                           <Button
                             asChild
                             size="sm"
                             variant="default"
-                            className="rounded-lg bg-emerald-500 text-zinc-950 hover:bg-emerald-400"
+                            className="min-h-[44px] w-full justify-center rounded-lg bg-emerald-500 text-zinc-950 hover:bg-emerald-400 sm:min-h-9 sm:w-auto"
                           >
                             <a href={liveHref} target="_blank" rel="noopener noreferrer">
                               Visit live site <ExternalLink size={14} />
@@ -200,7 +200,7 @@ const Projects = () => {
                           size="sm"
                           variant="outline"
                           disabled
-                          className="rounded-full border-white/10 bg-zinc-900/50 text-muted-foreground"
+                          className="min-h-[44px] w-full justify-center rounded-full border-white/10 bg-zinc-900/50 text-muted-foreground sm:min-h-9 sm:w-auto"
                         >
                           Storefront coming soon
                         </Button>
@@ -211,7 +211,7 @@ const Projects = () => {
                         size="sm"
                         variant="outline"
                         onClick={() => inspect(project)}
-                        className="rounded-lg border-emerald-500/30 bg-zinc-900/60 hover:border-emerald-400/60 hover:bg-emerald-500/10"
+                        className="min-h-[44px] w-full justify-center rounded-lg border-emerald-500/30 bg-zinc-900/60 hover:border-emerald-400/60 hover:bg-emerald-500/10 sm:min-h-9 sm:w-auto"
                       >
                         Inspect breakdown <ArrowUpRight size={14} />
                       </Button>
@@ -227,12 +227,17 @@ const Projects = () => {
                               message: `Hi Ibrahim, I'd like to request access to the private ${shortName} repository.`,
                             })
                           }
-                          className="rounded-lg border-white/15 bg-zinc-900/60 hover:border-emerald-500/40"
+                          className="min-h-[44px] w-full justify-center rounded-lg border-white/15 bg-zinc-900/60 hover:border-emerald-500/40 sm:min-h-9 sm:w-auto"
                         >
                           <Lock size={13} /> Request Repo Access
                         </Button>
                       ) : (
-                        <Button asChild size="sm" variant="outline" className="rounded-lg border-white/15 bg-zinc-900/60">
+                        <Button
+                          asChild
+                          size="sm"
+                          variant="outline"
+                          className="min-h-[44px] w-full justify-center rounded-lg border-white/15 bg-zinc-900/60 sm:min-h-9 sm:w-auto"
+                        >
                           <a
                             href={publicRepoHref}
                             target="_blank"
@@ -265,7 +270,7 @@ const Projects = () => {
                 message: "Hi Ibrahim, I'd like to request a walkthrough of your systems and engineering architecture.",
               })
             }
-            className="rounded-lg border-emerald-500/30 bg-zinc-950/60 backdrop-blur-md hover:border-emerald-400/60"
+            className="min-h-[44px] w-full justify-center rounded-lg border-emerald-500/30 bg-zinc-950/60 backdrop-blur-md hover:border-emerald-400/60 sm:min-h-9 sm:w-auto"
           >
             Request a walkthrough <ArrowUpRight size={14} />
           </Button>
