@@ -9,6 +9,7 @@ import MagneticWrap from "./MagneticWrap";
 import ProjectDialog from "./ProjectDialog";
 import ScrambleLabel from "./ScrambleLabel";
 import SpotlightCard from "./SpotlightCard";
+import TechIcon from "./TechIcon";
 
 const ArchitectureSketch = ({
   flow,
@@ -119,7 +120,7 @@ const Projects = () => {
             </h2>
           </div>
           <p className="max-w-lg cursor-text select-text text-sm leading-6 text-muted-foreground">
-            Two flagship works: a live multi-campus marketplace engineered for security and scale, and a six-language programming book series.
+            Two flagship works: a live multi-campus marketplace engineered for security and scale, and a lightweight Go digital storefront for technical books.
           </p>
         </motion.div>
 
@@ -173,9 +174,10 @@ const Projects = () => {
                       {project.tech.map((item) => (
                         <span
                           key={item}
-                          className="rounded-full border border-white/10 bg-zinc-900/70 px-3 py-1 font-mono text-[10px] text-muted-foreground transition-colors group-hover:border-emerald-500/30 group-hover:text-foreground/90"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-zinc-900/70 px-3 py-1 font-mono text-[10px] text-muted-foreground transition-colors group-hover:border-emerald-500/30 group-hover:text-foreground/90"
                         >
-                          {item}
+                          <TechIcon name={item} className="h-3.5 w-3.5" />
+                          <span>{item}</span>
                         </span>
                       ))}
                     </div>

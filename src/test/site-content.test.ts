@@ -8,6 +8,7 @@ import {
   projects,
   securityNotes,
   site,
+  technicalStack,
 } from "@/content/site";
 
 describe("portfolio site content", () => {
@@ -17,6 +18,7 @@ describe("portfolio site content", () => {
     expect(site.role).toContain("Full-Stack Developer");
     expect(site.role).toContain("Security Researcher");
     expect(site.email).toBe("ch4osnull@gmail.com");
+    expect(site.cv).toBe("/Ibrahim_Atoyebi_CV.pdf");
     expect(about.summary).toEqual([
       { label: "Backend", value: "FastAPI" },
       { label: "Frontend", value: "Next.js" },
@@ -25,7 +27,7 @@ describe("portfolio site content", () => {
     ]);
   });
 
-  it("includes StudentHive liveUrl, private repo request href, 2 flagship works, security notes, and process", () => {
+  it("includes StudentHive, DevManuals storefront architecture, expanded tech stack, and security notes", () => {
     expect(heroSecurityProfile.controls.map((c) => c.title)).toEqual([
       "Next.js BFF",
       "httpOnly Cookie Auth",
@@ -35,7 +37,7 @@ describe("portfolio site content", () => {
     expect(focusAreas).toHaveLength(3);
     expect(securityNotes).toHaveLength(3);
     expect(process).toHaveLength(4);
-    expect(projects.map((project) => project.slug)).toEqual(["studenthive", "programming-books"]);
+    expect(projects.map((project) => project.slug)).toEqual(["studenthive", "devmanuals"]);
 
     const studentHive = projects[0];
     expect(studentHive.liveUrl).toBe("https://studenthive.com.ng");
@@ -44,8 +46,20 @@ describe("portfolio site content", () => {
       "mailto:ch4osnull@gmail.com?subject=Private%20Repo%20Access%20Request%20-%20StudentHive&body=Hi%20Ibrahim%2C%20I%20would%20like%20to%20request%20access%20to%20the%20StudentHive%20repository.",
     );
 
-    const books = projects[1];
-    expect(books.liveUrl?.trim()).toBe("");
-    expect(books.repoVisibility).toBe("public");
+    const devManuals = projects[1];
+    expect(devManuals.title).toBe("DevManuals (Digital Storefront for Technical Books)");
+    expect(devManuals.liveUrl?.trim()).toBe("");
+    expect(devManuals.repoVisibility).toBe("public");
+    expect(devManuals.flow).toEqual([
+      "Caddy HTTPS Proxy",
+      "Go + Templ/HTMX Server",
+      "Payment Webhook & Token Engine",
+      "SQLite (WAL Mode)",
+    ]);
+    expect(devManuals.tradeoffs.length).toBeGreaterThan(0);
+
+    expect(technicalStack.flatMap((row) => row.items)).toEqual(
+      expect.arrayContaining(["Go", "SQLite (WAL)", "Templ", "HTMX", "Caddy", "systemd"]),
+    );
   });
 });

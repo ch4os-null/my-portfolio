@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, Cpu, ExternalLink, Github, Layers, Lock, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Compass, ExternalLink, GitBranch, Github, Layers, Lock, Scale, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { site, type Project } from "@/content/site";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { triggerContactPrefill } from "@/lib/contact-prefill";
+import TechIcon from "./TechIcon";
 
 type Props = { project: Project | null; open: boolean; onOpenChange: (open: boolean) => void };
 
@@ -25,9 +26,9 @@ const ProjectDialog = ({ project, open, onOpenChange }: Props) => {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[88dvh] w-[94vw] max-w-3xl overflow-y-auto rounded-2xl border-emerald-500/25 bg-zinc-950/90 p-0 backdrop-blur-md sm:rounded-2xl">
-        <div className="blueprint-grid border-b border-white/10 px-5 py-6 sm:px-8 sm:py-7">
-          <div className="mb-3 flex cursor-default select-none flex-wrap items-center gap-x-2 gap-y-1 pr-8 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+      <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto rounded-2xl border-emerald-500/25 bg-zinc-950/90 p-0 backdrop-blur-md sm:rounded-2xl">
+        <div className="blueprint-grid border-b border-white/10 px-6 py-7 sm:px-8">
+          <div className="mb-3 flex cursor-default select-none flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
             <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-emerald-400">
               {project.category}
             </span>
@@ -55,30 +56,36 @@ const ProjectDialog = ({ project, open, onOpenChange }: Props) => {
           </DialogHeader>
         </div>
 
-        <div className="px-5 py-5 sm:px-8 sm:py-6">
-          <Tabs key={project.slug} defaultValue="architecture" className="w-full">
-            <TabsList className="flex h-auto w-full select-none items-center gap-1 overflow-x-auto rounded-xl border border-white/10 bg-zinc-900/70 p-1 sm:grid sm:grid-cols-3">
+        <div className="px-6 py-6 sm:px-8">
+          <Tabs key={project.slug} defaultValue="overview" className="w-full">
+            <TabsList className="grid h-auto w-full select-none grid-cols-2 gap-1 rounded-xl border border-white/10 bg-zinc-900/70 p-1 sm:grid-cols-4">
+              <TabsTrigger
+                value="overview"
+                className="gap-1.5 rounded-lg py-2 text-xs data-[state=active]:border data-[state=active]:border-emerald-500/35 data-[state=active]:bg-emerald-500/12 data-[state=active]:text-emerald-400"
+              >
+                <Compass size={13} className="hidden sm:inline" /> Overview
+              </TabsTrigger>
               <TabsTrigger
                 value="architecture"
-                className="min-h-[40px] shrink-0 gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-xs data-[state=active]:border data-[state=active]:border-emerald-500/35 data-[state=active]:bg-emerald-500/12 data-[state=active]:text-emerald-400 sm:min-h-0 sm:px-2"
+                className="gap-1.5 rounded-lg py-2 text-xs data-[state=active]:border data-[state=active]:border-emerald-500/35 data-[state=active]:bg-emerald-500/12 data-[state=active]:text-emerald-400"
               >
                 <Layers size={13} className="hidden sm:inline" /> Architecture
               </TabsTrigger>
               <TabsTrigger
                 value="security"
-                className="min-h-[40px] shrink-0 gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-xs data-[state=active]:border data-[state=active]:border-emerald-500/35 data-[state=active]:bg-emerald-500/12 data-[state=active]:text-emerald-400 sm:min-h-0 sm:px-2"
+                className="gap-1.5 rounded-lg py-2 text-xs data-[state=active]:border data-[state=active]:border-emerald-500/35 data-[state=active]:bg-emerald-500/12 data-[state=active]:text-emerald-400"
               >
-                <ShieldCheck size={13} className="hidden sm:inline" /> Security &amp; Reliability
+                <ShieldCheck size={13} className="hidden sm:inline" /> Security
               </TabsTrigger>
               <TabsTrigger
-                value="stack"
-                className="min-h-[40px] shrink-0 gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-xs data-[state=active]:border data-[state=active]:border-emerald-500/35 data-[state=active]:bg-emerald-500/12 data-[state=active]:text-emerald-400 sm:min-h-0 sm:px-2"
+                value="tradeoffs"
+                className="gap-1.5 rounded-lg py-2 text-xs data-[state=active]:border data-[state=active]:border-emerald-500/35 data-[state=active]:bg-emerald-500/12 data-[state=active]:text-emerald-400"
               >
-                <Cpu size={13} className="hidden sm:inline" /> Tech Stack
+                <Scale size={13} className="hidden sm:inline" /> Trade-offs
               </TabsTrigger>
             </TabsList>
 
-            <TabsContent value="architecture" className="mt-6 space-y-6">
+            <TabsContent value="overview" className="mt-6 space-y-5">
               <section className="rounded-xl border border-white/10 bg-zinc-900/50 p-4">
                 <h3 className="mb-2 cursor-default select-none font-mono text-[10px] uppercase tracking-wider text-emerald-400">
                   Problem statement
@@ -86,6 +93,30 @@ const ProjectDialog = ({ project, open, onOpenChange }: Props) => {
                 <p className="cursor-text select-text text-sm leading-6 text-foreground/85">{project.problem}</p>
               </section>
 
+              <section className="rounded-xl border border-white/10 bg-zinc-900/50 p-4">
+                <h3 className="mb-3 cursor-default select-none font-mono text-[10px] uppercase tracking-wider text-emerald-400">
+                  Production stack
+                </h3>
+                <div className="flex cursor-default select-none flex-wrap gap-2">
+                  {project.tech.map((item) => (
+                    <span
+                      key={item}
+                      className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-950/75 px-3 py-1.5 font-mono text-xs text-foreground"
+                    >
+                      <TechIcon name={item} />
+                      <span>{item}</span>
+                    </span>
+                  ))}
+                </div>
+              </section>
+
+              <div className="cursor-default select-none rounded-xl border border-white/10 bg-zinc-900/50 p-4 font-mono text-xs text-muted-foreground">
+                Role: <span className="text-foreground">{project.role}</span> · Year:{" "}
+                <span className="text-foreground">{project.year}</span>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="architecture" className="mt-6 space-y-6">
               <section className="rounded-xl border border-white/10 bg-zinc-900/50 p-4">
                 <h3 className="mb-2 cursor-default select-none font-mono text-[10px] uppercase tracking-wider text-emerald-400">
                   System architecture
@@ -110,7 +141,7 @@ const ProjectDialog = ({ project, open, onOpenChange }: Props) => {
 
               <section>
                 <h3 className="mb-3 cursor-default select-none font-mono text-[10px] uppercase tracking-wider text-emerald-400">
-                  Engineering decisions
+                  Architecture &amp; engineering decisions
                 </h3>
                 <ul className="cursor-text select-text space-y-2.5">
                   {project.decisions.map((item, index) => (
@@ -149,41 +180,30 @@ const ProjectDialog = ({ project, open, onOpenChange }: Props) => {
               </ul>
             </TabsContent>
 
-            <TabsContent value="stack" className="mt-6 space-y-5">
-              <div>
-                <h3 className="mb-3 cursor-default select-none font-mono text-[10px] uppercase tracking-wider text-emerald-400">
-                  Core technologies &amp; tooling
-                </h3>
-                <div className="flex cursor-default select-none flex-wrap gap-2.5">
-                  {project.tech.map((item, index) => (
-                    <motion.span
-                      key={item}
-                      initial={reduced ? false : { opacity: 0, y: 4 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: reduced ? 0 : 0.15, delay: reduced ? 0 : index * 0.025 }}
-                      className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-900/70 px-3.5 py-2 font-mono text-xs text-foreground"
-                    >
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500/90" aria-hidden="true" />
-                      {item}
-                    </motion.span>
-                  ))}
-                </div>
-              </div>
-              <div className="cursor-default select-none rounded-xl border border-white/10 bg-zinc-900/50 p-4 font-mono text-xs text-muted-foreground">
-                Role: <span className="text-foreground">{project.role}</span> · Year:{" "}
-                <span className="text-foreground">{project.year}</span>
-              </div>
+            <TabsContent value="tradeoffs" className="mt-6 space-y-4">
+              <h3 className="cursor-default select-none font-mono text-[10px] uppercase tracking-wider text-emerald-400">
+                Architectural trade-offs &amp; rationale
+              </h3>
+              <ul className="cursor-text select-text space-y-2.5">
+                {project.tradeoffs.map((item, index) => (
+                  <motion.li
+                    key={item}
+                    initial={reduced ? false : { opacity: 0, y: 5 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: reduced ? 0 : 0.16, delay: reduced ? 0 : index * 0.03 }}
+                    className="flex items-start gap-3 rounded-xl border border-white/10 bg-zinc-900/50 px-4 py-3 text-sm leading-6 text-foreground/85"
+                  >
+                    <GitBranch size={15} className="mt-1 shrink-0 text-emerald-400" aria-hidden="true" />
+                    <span>{item}</span>
+                  </motion.li>
+                ))}
+              </ul>
             </TabsContent>
           </Tabs>
 
-          <div className="mt-7 flex flex-col gap-2.5 border-t border-white/10 pt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+          <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-white/10 pt-6">
             {liveHref ? (
-              <Button
-                asChild
-                variant="default"
-                size="sm"
-                className="min-h-[44px] w-full justify-center rounded-lg bg-emerald-500 text-zinc-950 hover:bg-emerald-400 sm:min-h-9 sm:w-auto"
-              >
+              <Button asChild variant="default" size="sm" className="rounded-lg bg-emerald-500 text-zinc-950 hover:bg-emerald-400">
                 <a href={liveHref} target="_blank" rel="noopener noreferrer">
                   Visit live site <ExternalLink size={14} />
                 </a>
@@ -194,7 +214,7 @@ const ProjectDialog = ({ project, open, onOpenChange }: Props) => {
                 variant="outline"
                 size="sm"
                 disabled
-                className="min-h-[44px] w-full justify-center rounded-full border-white/10 bg-zinc-900/50 text-muted-foreground sm:min-h-9 sm:w-auto"
+                className="rounded-full border-white/10 bg-zinc-900/50 text-muted-foreground"
               >
                 Storefront coming soon
               </Button>
@@ -211,17 +231,12 @@ const ProjectDialog = ({ project, open, onOpenChange }: Props) => {
                     `Hi Ibrahim, I'd like to request access to the private ${shortName} repository.`,
                   )
                 }
-                className="min-h-[44px] w-full justify-center rounded-lg border-white/15 bg-zinc-900/60 hover:border-emerald-500/40 sm:min-h-9 sm:w-auto"
+                className="rounded-lg border-white/15 bg-zinc-900/60 hover:border-emerald-500/40"
               >
                 <Lock size={14} /> Request Repo Access
               </Button>
             ) : (
-              <Button
-                asChild
-                variant="outline"
-                size="sm"
-                className="min-h-[44px] w-full justify-center rounded-lg border-white/15 bg-zinc-900/60 sm:min-h-9 sm:w-auto"
-              >
+              <Button asChild variant="outline" size="sm" className="rounded-lg border-white/15 bg-zinc-900/60">
                 <a href={publicRepoHref} target="_blank" rel="noopener noreferrer">
                   <Github size={14} /> View GitHub Repo
                 </a>
@@ -238,7 +253,7 @@ const ProjectDialog = ({ project, open, onOpenChange }: Props) => {
                   `Hi Ibrahim, I'd like to discuss the architecture of ${project.title}.`,
                 )
               }
-              className="min-h-[44px] w-full justify-center rounded-lg border-emerald-500/30 bg-zinc-900/60 hover:border-emerald-400/60 sm:min-h-9 sm:w-auto"
+              className="rounded-lg border-emerald-500/30 bg-zinc-900/60 hover:border-emerald-400/60"
             >
               Discuss this architecture <ArrowUpRight size={14} />
             </Button>

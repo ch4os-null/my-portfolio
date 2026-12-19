@@ -3,6 +3,7 @@ import { engineeringStandards, technicalStack } from "@/content/site";
 import { revealStyle, useScrollReveal } from "@/hooks/use-scroll-reveal";
 import ScrambleLabel from "./ScrambleLabel";
 import SpotlightCard from "./SpotlightCard";
+import TechIcon from "./TechIcon";
 
 const WhyMe = () => {
   const { ref: sectionRef, visible, reduced } = useScrollReveal<HTMLElement>(0.15);
@@ -97,13 +98,14 @@ const WhyMe = () => {
                     {row.items.map((item) => (
                       <span
                         key={item}
-                        className={`rounded-full border px-3 py-1 font-mono text-xs transition-all duration-200 ${
+                        className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs transition-all duration-200 ${
                           isHighlighted
                             ? "border-emerald-400/65 bg-emerald-500/15 text-emerald-300"
                             : "border-white/10 bg-zinc-900/70 text-foreground/85"
                         }`}
                       >
-                        {item}
+                        <TechIcon name={item} />
+                        <span>{item}</span>
                       </span>
                     ))}
                   </div>

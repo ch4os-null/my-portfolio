@@ -9,39 +9,9 @@ import { triggerContactPrefill } from "@/lib/contact-prefill";
 import MagneticWrap from "./MagneticWrap";
 import SpotlightCard from "./SpotlightCard";
 
-const phrases = ["security-first", "production ready", "hardened", "resilient"];
 const nodeIcons = [Globe, Lock, ShieldCheck, Database] as const;
 const STAGE_DURATION_MS = 5000;
 const NODE_X = [60, 180, 300, 420] as const;
-
-const RotatingPhrase = ({ reduced }: { reduced: boolean }) => {
-  const [index, setIndex] = useState(0);
-  useEffect(() => {
-    if (reduced) return;
-    const timer = window.setInterval(() => setIndex((current) => (current + 1) % phrases.length), 3000);
-    return () => window.clearInterval(timer);
-  }, [reduced]);
-
-  return (
-    <span className="inline align-baseline text-emerald-400 sm:relative sm:inline-block">
-      <span className="hidden sm:invisible sm:inline" aria-hidden="true">
-        {phrases.reduce((longest, phrase) => (phrase.length > longest.length ? phrase : longest))}
-      </span>
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={phrases[index]}
-          initial={reduced ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduced ? undefined : { opacity: 0, y: -8 }}
-          transition={{ duration: reduced ? 0 : 0.22, ease: "easeOut" }}
-          className="inline sm:absolute sm:inset-0 sm:whitespace-nowrap"
-        >
-          {phrases[index]}
-        </motion.span>
-      </AnimatePresence>
-    </span>
-  );
-};
 
 const SecurityArchitectureVisualizer = ({ reduced }: { reduced: boolean }) => {
   const controls = heroSecurityProfile.controls;
@@ -303,13 +273,9 @@ const Hero = () => {
           <motion.h1
             {...entrance}
             transition={{ ...entrance.transition, delay: reduced ? 0 : 0.06 }}
-            className="max-w-[740px] cursor-default select-none font-display text-3xl font-semibold leading-[1.08] text-foreground sm:text-5xl sm:leading-[1.04] md:text-6xl lg:text-7xl"
+            className="max-w-[740px] cursor-default select-none font-display text-4xl font-semibold leading-[1.1] text-foreground sm:text-5xl md:text-6xl lg:text-7xl"
           >
-            Engineering{" "}
-            <br className="hidden sm:inline" />
-            <RotatingPhrase reduced={reduced} />{" "}
-            <br className="hidden sm:inline" />
-            web systems and APIs.
+            Engineering <span className="text-emerald-400">resilient</span> web systems and APIs.
           </motion.h1>
 
           <motion.p

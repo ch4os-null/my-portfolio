@@ -73,6 +73,7 @@ export type Project = {
   flow: string[];
   decisions: string[];
   reliability: string[];
+  tradeoffs: string[];
   tech: string[];
 };
 
@@ -108,34 +109,44 @@ export const projects: Project[] = [
       "Onboarded 7-8 active Under G vendors and resolved real-world upload bottlenecks",
       "Structured schema and routing for expansion to OAU, UI, FUTA, UNILAG, and UNILORIN",
     ],
+    tradeoffs: [
+      "BFF httpOnly cookies over browser-stored JWTs: adds a Next.js proxy hop in exchange for eliminating XSS token exfiltration.",
+      "Relational PostgreSQL with Alembic over schemaless stores: enforces strict order and chat-room integrity across campuses.",
+      "Cloudinary media transformation over raw VPS disk uploads: keeps 4K mobile vendor photos fast on low-bandwidth campus networks.",
+    ],
     tech: ["Next.js", "TypeScript", "FastAPI", "Python", "PostgreSQL", "SQLAlchemy", "Alembic", "Tailwind CSS"],
   },
   {
-    slug: "programming-books",
-    title: "Beginner Programming Book Series",
-    category: "Technical writing & education",
+    slug: "devmanuals",
+    title: "DevManuals (Digital Storefront for Technical Books)",
+    category: "Server-rendered Go commerce platform",
     year: "2026",
-    role: "Author & Software Engineer",
+    role: "Founder & Software Engineer",
     liveUrl: " ",
     repoVisibility: "public",
     repoUrl: "https://github.com/ch4os-null",
-    summary: "A structured series of beginner-friendly programming books covering modern web and backend fundamentals from scratch.",
-    problem: "New developers often struggle to bridge the gap between syntax tutorials and understanding how frontend and backend languages work together.",
-    architecture: "Step-by-step curriculum spanning HTML, CSS, JavaScript, Node.js, TypeScript, and Python with practical mental models and clean code examples.",
-    flow: ["HTML & CSS", "JavaScript & TS", "Node.js", "Python"],
+    summary: "A lightweight digital storefront engineered as a single compiled Go binary with SQLite in WAL mode, server-rendered Templ + HTMX views, and signed download delivery on a Hostinger VPS.",
+    problem: "Selling digital technical books reliably without bloated SPA bundles, third-party SaaS fees, or fragile multi-container setups required a fast, self-hosted commerce engine with minimal RAM overhead.",
+    architecture: "A single compiled Go binary paired with SQLite (WAL mode) runs under systemd behind Caddy (automatic HTTPS) on a single Hostinger VPS, maintaining an ultra-lightweight ~20 to 30 MB RAM footprint while serving Templ + HTMX + Tailwind CSS pages.",
+    flow: ["Caddy HTTPS Proxy", "Go + Templ/HTMX Server", "Payment Webhook & Token Engine", "SQLite (WAL Mode)"],
     decisions: [
-      "Focus on clear mental models before introducing framework abstractions",
-      "Cover both frontend and backend languages in one cohesive progression",
-      "Keep code examples concise, runnable, and free of unnecessary boilerplate",
-      "Write specifically for self-taught learners and computer science students",
+      "Compile the entire storefront into a single Go binary managed by systemd behind Caddy automatic HTTPS",
+      "Run SQLite in WAL mode for concurrent read performance with zero external database server overhead",
+      "Render HTML server-side with Templ, HTMX, and Tailwind CSS for instant page loads and minimal client-side JS",
+      "Issue time-limited signed download tokens only after server-side payment webhook verification",
     ],
     reliability: [
-      "Consistent terminology across all six language tracks",
-      "Tested examples aligned with modern TypeScript and Python conventions",
-      "Structured chapters designed for progressive, hands-on practice",
-      "Written from real full-stack engineering experience",
+      "Store private digital book assets completely outside the public web root to block direct URL scraping",
+      "Verify cryptographic payment webhook signatures server-side before unlocking asset fulfillment",
+      "Expire and scope download tokens per purchase to prevent unauthorized link sharing",
+      "Maintain ~20 to 30 MB total RAM usage under load on a single Hostinger VPS",
     ],
-    tech: ["HTML", "CSS", "JavaScript", "TypeScript", "Node.js", "Python"],
+    tradeoffs: [
+      "Single Go binary + SQLite (WAL) over microservices + managed Postgres: trades multi-node horizontal writes for zero-ops simplicity and a ~20 to 30 MB memory footprint.",
+      "Server-rendered Templ + HTMX over a full React SPA: eliminates client bundle bloat and hydration delay for catalog and checkout flows.",
+      "Signed expiring download tokens + out-of-web-root storage over static CDN links: adds per-request token verification to protect paid digital files.",
+    ],
+    tech: ["Go", "SQLite (WAL)", "Templ", "HTMX", "Tailwind CSS", "Caddy", "systemd", "Hostinger VPS"],
   },
 ];
 
@@ -163,9 +174,9 @@ export const engineeringStandards = [
 ];
 
 export const technicalStack = [
-  { label: "Backend & Data", items: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "WebSockets"] },
-  { label: "Frontend & UI", items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "HTML/CSS"] },
-  { label: "Security & Infrastructure", items: ["Web App Pentesting", "BFF httpOnly Auth", "Input Hardening", "Linux VPS (QServers)", "GitHub", "Termux", "ADB"] },
+  { label: "Backend & Data", items: ["Go", "Python", "FastAPI", "PostgreSQL", "SQLite (WAL)", "SQLAlchemy", "Alembic"] },
+  { label: "Frontend & UI", items: ["Next.js", "TypeScript", "React", "Templ", "HTMX", "Tailwind CSS", "HTML5 / CSS3"] },
+  { label: "Security & Infrastructure", items: ["Caddy", "systemd", "Linux VPS", "BFF httpOnly Auth", "OWASP / AppSec", "Git & GitHub"] },
 ];
 
 export type FocusArea = {
