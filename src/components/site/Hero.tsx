@@ -23,8 +23,8 @@ const RotatingPhrase = ({ reduced }: { reduced: boolean }) => {
   }, [reduced]);
 
   return (
-    <span className="relative inline-block align-baseline text-emerald-400">
-      <span className="invisible" aria-hidden="true">
+    <span className="inline align-baseline text-emerald-400 sm:relative sm:inline-block">
+      <span className="hidden sm:invisible sm:inline" aria-hidden="true">
         {phrases.reduce((longest, phrase) => (phrase.length > longest.length ? phrase : longest))}
       </span>
       <AnimatePresence mode="wait" initial={false}>
@@ -34,7 +34,7 @@ const RotatingPhrase = ({ reduced }: { reduced: boolean }) => {
           animate={{ opacity: 1, y: 0 }}
           exit={reduced ? undefined : { opacity: 0, y: -8 }}
           transition={{ duration: reduced ? 0 : 0.22, ease: "easeOut" }}
-          className="absolute inset-0 whitespace-nowrap"
+          className="inline sm:absolute sm:inset-0 sm:whitespace-nowrap"
         >
           {phrases[index]}
         </motion.span>
@@ -292,10 +292,10 @@ const Hero = () => {
           <motion.div
             {...entrance}
             onMouseEnter={triggerStatusScramble}
-            className="mb-6 inline-flex max-w-full cursor-default select-none items-center gap-2.5 rounded-full border border-emerald-500/30 bg-zinc-950/70 px-3.5 py-2 backdrop-blur-md transition-colors hover:border-emerald-400/55 sm:mb-8"
+            className="mb-6 inline-flex max-w-full cursor-default select-none items-start gap-2.5 rounded-2xl border border-emerald-500/30 bg-zinc-950/70 px-3.5 py-1.5 backdrop-blur-md transition-colors hover:border-emerald-400/55 sm:mb-8 sm:items-center sm:rounded-full sm:py-2"
           >
-            <span className="status-pulse h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
-            <span className="min-w-0 break-words font-mono text-[9px] uppercase leading-snug tracking-wider text-muted-foreground sm:truncate sm:text-[10px]">
+            <span className="status-pulse mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500 sm:mt-0" />
+            <span className="min-w-0 whitespace-normal break-words font-mono text-[9px] uppercase leading-snug tracking-wider text-muted-foreground sm:text-[10px]">
               {scrambledStatus}
             </span>
           </motion.div>
@@ -305,10 +305,10 @@ const Hero = () => {
             transition={{ ...entrance.transition, delay: reduced ? 0 : 0.06 }}
             className="max-w-[740px] cursor-default select-none font-display text-3xl font-semibold leading-[1.08] text-foreground sm:text-5xl sm:leading-[1.04] md:text-6xl lg:text-7xl"
           >
-            Engineering
-            <br />
-            <RotatingPhrase reduced={reduced} />
-            <br />
+            Engineering{" "}
+            <br className="hidden sm:inline" />
+            <RotatingPhrase reduced={reduced} />{" "}
+            <br className="hidden sm:inline" />
             web systems and APIs.
           </motion.h1>
 
@@ -338,27 +338,29 @@ const Hero = () => {
                 </a>
               </Button>
             </MagneticWrap>
-            <Button
-              type="button"
-              size="lg"
-              variant="outline"
-              onClick={() =>
-                triggerContactPrefill({
-                  topic: "Engineering Role / Collaboration",
-                  message: "Hi Ibrahim, I'd like to get in touch regarding a software engineering role or collaboration.",
-                })
-              }
-              className="min-h-[44px] w-full justify-center rounded-lg border-emerald-500/30 bg-zinc-950/60 backdrop-blur-md hover:border-emerald-400/60 hover:bg-emerald-500/10 sm:w-auto"
-            >
-              <Mail size={15} /> Get in touch
-            </Button>
-            <a
-              href={site.cv}
-              download="Ibrahim_Atoyebi_CV.pdf"
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-3 text-sm text-muted-foreground transition-colors hover:border-emerald-500/35 hover:text-emerald-400 sm:w-auto sm:justify-start sm:border-transparent sm:px-2.5"
-            >
-              <Download size={15} /> Download CV
-            </a>
+            <div className="grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto sm:items-center">
+              <Button
+                type="button"
+                size="lg"
+                variant="outline"
+                onClick={() =>
+                  triggerContactPrefill({
+                    topic: "Engineering Role / Collaboration",
+                    message: "Hi Ibrahim, I'd like to get in touch regarding a software engineering role or collaboration.",
+                  })
+                }
+                className="min-h-[44px] w-full justify-center rounded-lg border-emerald-500/30 bg-zinc-950/60 px-3 backdrop-blur-md hover:border-emerald-400/60 hover:bg-emerald-500/10 sm:w-auto sm:px-6"
+              >
+                <Mail size={15} /> Get in touch
+              </Button>
+              <a
+                href={site.cv}
+                download="Ibrahim_Atoyebi_CV.pdf"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-3 text-sm text-muted-foreground transition-colors hover:border-emerald-500/35 hover:text-emerald-400 sm:w-auto sm:justify-start sm:border-transparent sm:px-2.5"
+              >
+                <Download size={15} /> Download CV
+              </a>
+            </div>
           </motion.div>
 
           <motion.div
