@@ -103,22 +103,6 @@ const About = () => {
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-          <div className="mt-9 grid max-w-2xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[0.8fr_0.8fr_1.85fr_0.8fr]">
-            {about.summary.map((item, idx) => (
-              <div
-                key={item.label}
-                style={revealStyle(visible, reduced, idx + 2)}
-                className="min-w-0 rounded-xl border border-white/10 bg-zinc-950/70 p-4 backdrop-blur-md transition-colors hover:border-emerald-500/35"
-              >
-                <div className="cursor-default select-none font-mono text-[9px] uppercase tracking-wider text-emerald-400/90">
-                  {item.label}
-                </div>
-                <div className="mt-2 cursor-text select-text break-words text-xs font-medium leading-5 text-foreground sm:text-sm">
-                  {item.value}
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>

@@ -19,12 +19,7 @@ describe("portfolio site content", () => {
     expect(site.role).toContain("Security Researcher");
     expect(site.email).toBe("ch4osnull@gmail.com");
     expect(site.cv).toBe("/Ibrahim_Atoyebi_CV.pdf");
-    expect(about.summary).toEqual([
-      { label: "Backend", value: "FastAPI" },
-      { label: "Frontend", value: "Next.js" },
-      { label: "Study", value: "Ladoke Akintola University of Technology (LAUTECH)" },
-      { label: "Focus", value: "AppSec" },
-    ]);
+    expect(about.credentials[0]).toContain("Ladoke Akintola University of Technology (LAUTECH)");
   });
 
   it("includes StudentHive, DevManuals storefront architecture, expanded tech stack, and security notes", () => {
@@ -50,6 +45,7 @@ describe("portfolio site content", () => {
     expect(devManuals.title).toBe("DevManuals (Digital Storefront for Technical Books)");
     expect(devManuals.liveUrl?.trim()).toBe("");
     expect(devManuals.repoVisibility).toBe("public");
+    expect(devManuals.repoUrl).toBe("https://github.com/ch4os-null/DevManuals");
     expect(devManuals.flow).toEqual([
       "Caddy HTTPS Proxy",
       "Go + Templ/HTMX Server",

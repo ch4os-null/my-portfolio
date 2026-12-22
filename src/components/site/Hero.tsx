@@ -4,7 +4,6 @@ import { ArrowDownRight, ArrowRight, Database, Download, Globe, Lock, Mail, Shie
 import { Button } from "@/components/ui/button";
 import { heroSecurityProfile, site } from "@/content/site";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
-import { useTextScramble } from "@/hooks/use-text-scramble";
 import { triggerContactPrefill } from "@/lib/contact-prefill";
 import MagneticWrap from "./MagneticWrap";
 import SpotlightCard from "./SpotlightCard";
@@ -244,8 +243,6 @@ const SecurityArchitectureVisualizer = ({ reduced }: { reduced: boolean }) => {
 
 const Hero = () => {
   const reduced = useReducedMotion();
-  const statusText = `${site.availability} · ${site.location}`;
-  const { displayText: scrambledStatus, trigger: triggerStatusScramble } = useTextScramble(statusText, 300);
 
   const entrance = reduced
     ? {}
@@ -257,22 +254,10 @@ const Hero = () => {
 
   return (
     <section id="home" className="section-anchor relative border-b border-white/10 bg-transparent">
-      <div className="container relative grid min-h-[calc(100svh-4rem)] items-center gap-10 pt-24 pb-14 sm:pt-28 sm:pb-16 lg:grid-cols-[1.03fr_0.97fr] lg:gap-12 lg:py-20">
-        <div className="min-w-0">
-          <motion.div
-            {...entrance}
-            onMouseEnter={triggerStatusScramble}
-            className="mb-6 inline-flex max-w-full cursor-default select-none items-start gap-2.5 rounded-2xl border border-emerald-500/30 bg-zinc-950/70 px-3.5 py-1.5 backdrop-blur-md transition-colors hover:border-emerald-400/55 sm:mb-8 sm:items-center sm:rounded-full sm:py-2"
-          >
-            <span className="status-pulse mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500 sm:mt-0" />
-            <span className="min-w-0 whitespace-normal break-words font-mono text-[9px] uppercase leading-snug tracking-wider text-muted-foreground sm:text-[10px]">
-              {scrambledStatus}
-            </span>
-          </motion.div>
-
+      <div className="container relative grid items-start gap-10 pt-24 pb-14 sm:pt-28 sm:pb-16 lg:grid-cols-[1.03fr_0.97fr] lg:items-center lg:gap-12 lg:pt-36 lg:pb-24">
+        <div className="min-w-0 space-y-5 sm:space-y-6">
           <motion.h1
             {...entrance}
-            transition={{ ...entrance.transition, delay: reduced ? 0 : 0.06 }}
             className="max-w-[740px] cursor-default select-none font-display text-4xl font-semibold leading-[1.1] text-foreground sm:text-5xl md:text-6xl lg:text-7xl"
           >
             Engineering <span className="text-emerald-400">resilient</span> web systems and APIs.
@@ -281,7 +266,7 @@ const Hero = () => {
           <motion.p
             {...entrance}
             transition={{ ...entrance.transition, delay: reduced ? 0 : 0.12 }}
-            className="mt-6 max-w-[620px] cursor-text select-text text-sm leading-6 text-muted-foreground sm:mt-7 sm:text-lg sm:leading-8"
+            className="max-w-[620px] cursor-text select-text text-sm leading-6 text-muted-foreground sm:text-lg sm:leading-8"
           >
             I’m <span className="text-foreground">{site.owner}</span>, a{" "}
             <span className="text-emerald-400">{site.role}</span>, and a Cyber Security undergraduate at Ladoke Akintola University of Technology (LAUTECH). I build production FastAPI backends, Next.js interfaces, and hardened systems designed from the threat model onward.
@@ -290,7 +275,7 @@ const Hero = () => {
           <motion.div
             {...entrance}
             transition={{ ...entrance.transition, delay: reduced ? 0 : 0.18 }}
-            className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center"
+            className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center"
           >
             <MagneticWrap className="w-full sm:w-auto">
               <Button
@@ -327,30 +312,6 @@ const Hero = () => {
                 <Download size={15} /> Download CV
               </a>
             </div>
-          </motion.div>
-
-          <motion.div
-            {...entrance}
-            transition={{ ...entrance.transition, delay: reduced ? 0 : 0.24 }}
-            className="mt-10 grid grid-cols-1 gap-3 sm:mt-12 sm:grid-cols-[1fr_1fr_1.4fr]"
-          >
-            {[
-              { label: "Core stack", value: "Python · FastAPI · Next.js · TypeScript" },
-              { label: "Security posture", value: "BFF httpOnly · Input Hardening" },
-              { label: "Education", value: "B.Tech Cyber Security · Ladoke Akintola University of Technology (LAUTECH)" },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="min-w-0 rounded-xl border border-white/10 bg-zinc-950/70 p-4 backdrop-blur-md"
-              >
-                <div className="cursor-default select-none font-mono text-[9px] uppercase tracking-wider text-emerald-400/90">
-                  {item.label}
-                </div>
-                <div className="mt-2 cursor-text select-text break-words text-xs leading-5 text-foreground sm:text-[13px]">
-                  {item.value}
-                </div>
-              </div>
-            ))}
           </motion.div>
         </div>
 

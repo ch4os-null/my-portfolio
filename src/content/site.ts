@@ -9,7 +9,6 @@ export const site = {
   linkedin: "",
   cv: "/Ibrahim_Atoyebi_CV.pdf",
   location: "Nigeria · Remote worldwide",
-  availability: "Open to Software Engineer, Full-Stack & Security roles",
 } as const;
 
 export const heroSecurityProfile = {
@@ -124,7 +123,7 @@ export const projects: Project[] = [
     role: "Founder & Software Engineer",
     liveUrl: " ",
     repoVisibility: "public",
-    repoUrl: "https://github.com/ch4os-null",
+    repoUrl: "https://github.com/ch4os-null/DevManuals",
     summary: "A lightweight digital storefront engineered as a single compiled Go binary with SQLite in WAL mode, server-rendered Templ + HTMX views, and signed download delivery on a Hostinger VPS.",
     problem: "Selling digital technical books reliably without bloated SPA bundles, third-party SaaS fees, or fragile multi-container setups required a fast, self-hosted commerce engine with minimal RAM overhead.",
     architecture: "A single compiled Go binary paired with SQLite (WAL mode) runs under systemd behind Caddy (automatic HTTPS) on a single Hostinger VPS, maintaining an ultra-lightweight ~20 to 30 MB RAM footprint while serving Templ + HTMX + Tailwind CSS pages.",
@@ -214,12 +213,6 @@ export const about = {
   credentials: [
     "Cyber Security undergraduate at Ladoke Akintola University of Technology (LAUTECH)",
     "Author of beginner programming books",
-  ],
-  summary: [
-    { label: "Backend", value: "FastAPI" },
-    { label: "Frontend", value: "Next.js" },
-    { label: "Study", value: "Ladoke Akintola University of Technology (LAUTECH)" },
-    { label: "Focus", value: "AppSec" },
   ],
 } as const;
 
